@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2026 quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Bungee&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* One visual world: midnight on New Year's Eve, gold lettering. Host = one big stage panel; phone = a single column answer sheet. */
+:root{color-scheme:dark;--bg:#0b1030;--panel:#151c48;--line:#2c3672;--ink:#f4f1e6;--muted:#aab1d4;--brass:#f2c14e;--berry:#e0564c;--good:#7fd6a0;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--festive:"Bungee","Bricolage Grotesque",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse 120% 60% at 50% 0,#252f78 0%,var(--bg) 70%) fixed;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:.6em 1em}
+button:hover{border-color:var(--brass)}
+button.primary{background:var(--brass);color:#1c1606;border-color:var(--brass);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;color:var(--ink);background:#080c24;border:1px solid var(--line);border-radius:10px;padding:.65em .8em;width:100%}
+input:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+svg.draw{display:block;background:var(--ink);border-radius:14px;width:min(100%,58vh);aspect-ratio:1;margin:14px 0}
+svg.draw polyline{fill:none;stroke:#0e231d;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+/* Decorations sit behind everything you read or press */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.top,main,#lights{position:relative;z-index:1}
+#lights{display:flex;justify-content:space-around;height:26px;border-top:2px solid #05081a;overflow:hidden}
+#lights i{width:10px;height:14px;margin-top:3px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:1}to{opacity:.3;box-shadow:0 0 0 0 var(--c)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top h1{font-family:var(--festive);font-size:1.5rem;color:var(--brass);letter-spacing:.01em}
+.top .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top button{padding:.35em .8em;font-size:.85rem}
+#status{font-size:.85rem}
+
+/* Host screen */
+#host{padding:24px 20px 40px;max-width:1200px;margin:0 auto}
+.stage{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(28px,4vw,48px) clamp(20px,4vw,48px) clamp(20px,4vw,48px);box-shadow:0 18px 40px #0006}
+.stage::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:repeating-linear-gradient(135deg,var(--brass) 0 14px,#3d4aa8 14px 28px)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.howc{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#101741}
+.howc .hi{font-size:2rem;line-height:1}.howc b{font-family:var(--display);font-size:1.15rem}.howc p{margin:.2em 0 0;color:var(--muted)}
+.festive{font-family:var(--festive);font-size:clamp(2rem,4vw,3rem);color:var(--brass);margin:0 0 .3em}
+details.pickr{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.pickr summary{cursor:pointer;font-weight:700;color:var(--brass)}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.eyebrow{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:0}
+.clock{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,4.5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--brass);white-space:nowrap}
+.clock.low{color:var(--berry)}
+.bigq{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.6vw,3.6rem);margin:.35em 0 .5em;text-wrap:balance}
+.bigq.small{font-size:clamp(1.4rem,3vw,2.3rem)}
+.bigq.emoji{font-size:clamp(3rem,10vw,7rem);letter-spacing:.1em}
+.opts{display:grid;gap:12px;margin:18px 0}
+.opt{display:flex;gap:14px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:clamp(1.05rem,2.2vw,1.6rem)}
+.opt b{color:var(--brass);font-family:var(--display)}
+.opt.hit{border-color:var(--good);background:#173d2c}
+.answer{font-family:var(--display);font-size:clamp(1.3rem,3vw,2.3rem);color:var(--good);margin:.2em 0 .1em;text-wrap:balance}
+.note{color:var(--muted);max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#101741;text-align:left;min-width:150px}
+.chip .n{font-weight:700;display:block}
+.chip .a{display:block;color:var(--muted);overflow-wrap:anywhere}
+.chip.in{border-color:var(--good)}
+.chip .p{float:right;margin-left:10px;font-family:var(--display);font-weight:800;color:var(--muted)}
+.chip.win{border-color:var(--good);background:#173d2c}.chip.win .p{color:var(--good)}
+.chip.lose{border-color:var(--berry);background:#3a1f1c}.chip.lose .p{color:var(--berry)}
+.ctl{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.ctl .grp{display:flex;gap:10px;flex-wrap:wrap}
+.lobby{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:32px;align-items:start}
+.split{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+@media (max-width:760px){.lobby,.split{grid-template-columns:1fr}}
+#qr{background:#fff;border-radius:14px;padding:10px;line-height:0}
+#qr svg{width:100%;height:auto}
+.rounds{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.rounds label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.rounds input{width:auto;accent-color:var(--brass)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.seg button{padding:.35em .8em}
+.seg button[aria-pressed="true"]{background:var(--brass);color:#1c1606;border-color:var(--brass);font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(.95rem,1.8vw,1.4rem)}
+th,td{padding:.45em .5em;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-size:.75em;color:var(--muted);font-weight:400}
+td.tot{font-family:var(--display);font-weight:800;color:var(--brass)}
+td input{width:4.5em;text-align:right;padding:.3em .4em}
+.x{padding:0 .45em;margin-left:8px;font-size:.85rem}
+.sub{margin-top:28px}
+.scroll{overflow-x:auto}
+
+/* Phone view */
+#play{padding:18px 16px 60px;max-width:560px;margin:0 auto}
+#play{min-height:85vh}
+#play.topsy{transform:rotate(180deg)}
+#play.glass{transform:scaleX(-1)}
+#play h2{font-family:var(--festive);font-size:1.5rem;color:var(--brass);margin-bottom:.3em}
+.banner{border:1px solid var(--berry);background:#3a1f1c;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:.92rem}
+.pclock{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--brass);font-variant-numeric:tabular-nums}
+.pclock.low{color:var(--berry)}
+.item{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px;margin-top:12px}
+.item.shut{opacity:.7}
+.item label,.item .ql{display:block;margin-bottom:8px}
+.item .num{color:var(--brass);font-weight:700;margin-right:.4em}
+.item .big{font-size:2rem;letter-spacing:.08em}
+.pick{display:block;width:100%;text-align:left;margin-top:8px}
+.pick.rst{text-align:center;border-style:dashed;color:var(--muted)}
+.pick[aria-pressed="true"],.stk[aria-pressed="true"]{background:var(--brass);color:#1c1606;border-color:var(--brass);opacity:1}
+.stakes{display:flex;gap:6px;align-items:center;margin:4px 0 12px;flex-wrap:wrap}.stk{padding:.45em .9em;font-weight:700}
+.res{margin-top:8px;font-size:.95rem;color:var(--good)}.res.no{color:var(--muted)}
+#pad{display:block;width:100%;aspect-ratio:1;background:var(--ink);border-radius:14px;touch-action:none;margin-top:10px}
+#pad.shut{opacity:.6}
+.prompt{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--brass);margin:.1em 0 .2em}
+#play table{font-size:1rem}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.mgrid button{padding:.25em 0;font-size:1.5rem;line-height:1.2}
+.mgrid button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass)}
+.mgrid button:disabled{opacity:.2}
+ol.clues{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+ol.clues li{display:grid;grid-template-columns:5.5em 1fr;gap:12px;align-items:baseline}
+ol.clues b{color:var(--brass);font-family:var(--display);font-size:.8em;white-space:nowrap}
+.stage ol.clues{font-size:clamp(1.2rem,2.6vw,2rem);gap:18px;margin-bottom:24px}
+.skipb{width:100%;margin-top:8px;border-style:dashed}
+.lockb{width:100%;margin-top:8px}
+.perk{color:var(--brass)}
+/* Joker cards: chunky playing cards that bob and catch the light */
+.jc{--c:#c8443c;font-size:16px;width:9.6em;aspect-ratio:5/7;flex:none;position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:.35em;padding:.5em;border-radius:.8em;
+  background:#f6f0de;border:.25em solid #15151d;box-shadow:0 .4em 0 #0009,0 1em 1.6em #0007;color:#15151d;font-family:"Pixelify Sans",var(--display);
+  animation:jfloat 3.2s ease-in-out infinite;transform-origin:50% 70%}
+.jc.big{font-size:23px}
+.jc .pip{display:flex;justify-content:space-between;font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.jc .pip span:last-child{color:var(--c)}
+.jc .art{display:grid;place-items:center;border-radius:.5em;border:.2em solid #15151d;font-size:3.6em;line-height:1;text-shadow:0 .06em 0 #0004;
+  background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 45%,#fff),var(--c) 75%)}
+.jc .art>span{font-size:1em}
+.jc .nm{background:#15151d;color:#fff;border-radius:.4em;text-align:center;padding:.25em .2em;font-size:1em;font-weight:700;line-height:1.05}
+.jc::after{content:"";position:absolute;inset:0;border-radius:.5em;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 35%,#ffffff66 48%,transparent 60%) 0 0/260% 100%;animation:jsheen 3.6s linear infinite}
+.jc.back{background:repeating-linear-gradient(45deg,#2c3aa0 0 .7em,#1d2770 .7em 1.4em);color:#f6f0de}
+.jc.back .art{background:#15151d;border-color:#f6f0de}.jc.back .pip span:last-child{color:#f6f0de}.jc.back .nm{background:#f6f0de;color:#15151d}
+@keyframes jfloat{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-.5em) rotate(2.5deg)}}
+.jc.spin .art span{display:inline-block;animation:jspin 1.6s ease-out}
+@keyframes jspin{from{transform:rotateY(1800deg) scale(.6)}to{transform:none}}
+@keyframes jsheen{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes jdeal{from{opacity:0;transform:translateY(-60px) rotate(-14deg) scale(.7)}to{opacity:1;transform:none}}
+.hand{display:flex;flex-wrap:wrap;gap:28px 22px;margin-top:26px}
+.slot{display:grid;justify-items:center;gap:12px;width:13.5em;animation:jdeal .5s ease-out backwards}
+.slot .who{font-weight:700;font-size:1.1rem;text-align:center}
+.jdesc{background:#080c24;border:2px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;font-size:.95rem;min-height:3.2em;width:100%}
+.jdesc.bad{border-color:var(--berry)}
+#j-card{display:grid;justify-items:center;margin:26px 0 22px}
+#j-targets{display:grid;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <h1>The 2026 quiz</h1>
+  <div class="right">
+    <span id="status" class="muted">Connecting…</span>
+    <button id="mute" type="button" hidden>Sound on</button>
+    <button id="endquiz" type="button" hidden>End quiz</button>
+    <button id="gohome" type="button" hidden>Home screen</button>
+    <button id="switch" type="button">Phone view</button>
+  </div>
+</header>
+<div id="lights" aria-hidden="true"></div>
+
+<main id="host" hidden><div id="host-main"></div></main>
+
+<main id="play" hidden>
+  <div id="cant" class="banner" hidden></div>
+  <section id="join">
+    <h2>Join the quiz</h2>
+    <p class="muted">Pick a team name. One phone per team.</p>
+    <form id="joinform">
+      <input id="teamname" maxlength="30" placeholder="Team name" autocomplete="off" aria-label="Team name">
+      <p class="muted" style="margin:14px 0 6px">Pick a mascot.</p>
+      <div id="mascots" class="mgrid"></div>
+      <button class="primary" id="joinbtn" type="submit" style="width:100%;margin-top:14px">Join</button>
+    </form>
+  </section>
+  <section id="wait" hidden><h2 id="wait-h"></h2><p class="muted" id="wait-p"></p></section>
+  <section id="sheet" hidden>
+    <p class="eyebrow" id="sheet-eyebrow"></p>
+    <h2 id="sheet-h"></h2>
+    <p class="muted" id="sheet-p"></p>
+    <div id="pclock" class="pclock" hidden></div>
+    <div id="items"></div>
+    <p class="muted" id="more"></p>
+  </section>
+  <section id="sketch" hidden>
+    <p class="eyebrow" id="sk-eyebrow"></p>
+    <h2 id="sk-h"></h2>
+    <div id="sclock" class="pclock" hidden></div>
+    <p class="prompt" id="sk-prompt" hidden></p>
+    <p class="muted" id="sk-p"></p>
+    <div id="sk-draw" hidden>
+      <canvas id="pad" width="600" height="600" aria-label="Drawing pad"></canvas>
+      <div class="row"><button type="button" id="sk-undo">Undo</button><button type="button" id="sk-clear">Clear</button></div>
+    </div>
+    <div id="sk-guess" class="item" hidden><label for="a-guess">What is it?</label><input id="a-guess" autocomplete="off" autocapitalize="off" placeholder="Your guess"></div>
+    <div class="res" id="sk-res" hidden></div>
+  </section>
+  <section id="joker" hidden>
+    <p class="eyebrow">Joker card</p>
+    <div id="jclock" class="pclock" hidden></div>
+    <div id="j-card"></div>
+    <div class="jdesc" id="j-d"></div>
+    <div id="j-targets"></div>
+    <div class="res" id="j-res" hidden></div>
+  </section>
+  <section id="board" hidden><h2 id="board-h">Scores</h2><div id="board-t" class="scroll"></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+// Shared storage: one small table in Supabase. This key is the public (anon) key, which is meant to live in web pages.
+const API = "https://meweudsknqceualfqdld.supabase.co/rest/v1/quiz2026_docs";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ld2V1ZHNrbnFjZXVhbGZxZGxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTM2NTQsImV4cCI6MjExMzc2OTY1NH0.qf2rqZB6H297lb7trfbta_a3-ncjxMh9KY2_LsgnIic";
+const HDR = {apikey:KEY, Authorization:"Bearer " + KEY, "Content-Type":"application/json"};
+const PAGE_URL = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "";
+
+/* ---------- The quiz ----------
+   Round types:
+   text     typed answer, matched against ok
+   choice   pick a letter
+   closest  nearest number wins
+   rare     any valid answer scores, and the fewer teams that gave it the more it scores
+   hive     no right answer: you score a point for every other team that wrote the same thing
+   sketch   every team draws a secret prompt, then one other team guesses each drawing
+   clues    three clues that get easier: the earlier you lock in, the more a right answer is worth
+   order    tap four items in the right order: 2 points for all four, 1 if at least two are in the right place
+   stake    teams see the topic, stake 1 to 5 points, then answer: right wins the stake, wrong loses it */
+const ROUNDS = [
+ {name:"January: Three clues", type:"clues", blurb:"Each answer was in the news in January, described in three clues that get easier. Lock in after the first clue for 3 points, the second for 2, or the third for 1. You only get one go.", qs:[
+  {clues:["On 3 January I won a world final 7–1 against a Dutchman called Gian van Veen.","It was my second world title in a row, and I was still a teenager.","I throw darts, and they call me The Nuke."], a:"Luke Littler", ok:["littler","the nuke"]},
+  {clues:["On New Year's Day I became the 21st member of a club that started in 1999.","To join, I had to give up my old money, the lev.","I'm a country on the Black Sea, and my capital is Sofia."], a:"Bulgaria, which joined the euro", ok:["bulgaria"]},
+  {clues:["A song by one of my actors went to number one in January, two years after it first charted.","My final episodes had arrived over Christmas and New Year.","I'm the Netflix series set in Hawkins, home of the Upside Down."], a:"Stranger Things (the song was “End of Beginning” by Djo, who is Joe Keery)", ok:["stranger things"]},
+  {clues:["On 2 January I went above 10,000 for the first time.","I was first measured in 1984, when I started at 1,000.","I track the hundred biggest companies on the London Stock Exchange."], a:"The FTSE 100", ok:["ftse","footsie"]},
+  {clues:["In January I knocked the holders out of the FA Cup, 2–1.","I'm a non-league club from Cheshire, re-formed in 2020 after the old one was wound up.","My nickname is the Silkmen."], a:"Macclesfield, who beat Crystal Palace", ok:["macclesfield"]},
+  {clues:["In January I was confirmed in a job first held by St Augustine in the year 597.","Before I was ordained, I was England's Chief Nursing Officer.","I'm the first woman to be Archbishop of Canterbury."], a:"Sarah Mullally", ok:["mullally","mulally","sarah mullaly"]}
+ ]},
+ {name:"February: Spot the lie", type:"choice", blurb:"Three statements about February. Two are true. Pick the one that is false. One point each.", qs:[
+  {q:"Which of these is false?", opts:["Team GB's first medal of the Winter Olympics was a gold in the skeleton.","The Winter Olympics were shared between Milan and Cortina d'Ampezzo.","Great Britain's men won the curling gold."], ok:"C", a:"C is the lie. Bruce Mouat's rink took silver."},
+  {q:"Which of these is false?", opts:["Harry Styles went straight in at number one with “Aperture”.","“Rein Me In” by Sam Fender and Olivia Dean reached number one after a record 35-week climb.","Taylor Swift's “Opalite” was her first ever UK number one."], ok:"C", a:"C is the lie. It was her sixth."},
+  {q:"Which of these is false?", opts:["The UK's first geothermal power plant opened in the Scottish Highlands.","Norway finished top of the Winter Olympics medal table.","Charlotte Bankes and Huw Nightingale won Britain's first ever Olympic gold on snow."], ok:"A", a:"A is the lie. The plant is in Cornwall."},
+  {q:"Which of these is false?", opts:["The Seattle Seahawks won the Super Bowl.","The Super Bowl was played in Las Vegas.","Bad Bunny headlined the half-time show."], ok:"B", a:"B is the lie. It was played in Santa Clara, California."},
+  {q:"Which of these is false?", opts:["Tabitha Stoecker won Olympic gold in the mixed team skeleton.","Her partner in that race, Matt Weston, had already won the men's event two days earlier.","Great Britain finished in the top ten of the medal table."], ok:"C", a:"C is the lie. Britain finished 15th, with a record three golds."},
+  {q:"Which of these is false?", opts:["The Brit Awards were held at the O2 in London, as usual.","Louis Tomlinson and Harry Styles topped the album and singles charts in the same week.","The Winter Olympics were the first to be officially co-hosted by two cities."], ok:"A", a:"A is the lie. The Brits moved to Manchester for the first time."}
+ ]},
+ {name:"March: Closest wins", type:"closest", blurb:"Numbers from March. Nobody is expected to know these. The closest guess gets 2 points, and a spot-on answer gets 3.", qs:[
+  {q:"The King Charles III England Coast Path opened in March as the world's longest managed coastal walk. How many miles long is it?", a:"2,689 miles", n:2689},
+  {q:"“Sinners” went into the Oscars with a record number of nominations. How many?", a:"16", n:16},
+  {q:"Conan O'Brien hosted the Oscars in March. Which number ceremony was it?", a:"The 98th", n:98},
+  {q:"“Project Hail Mary” reached cinemas in March. To the nearest million, how many million dollars did it take worldwide?", a:"About 680 million dollars", n:680},
+  {q:"Paul Thomas Anderson won his first Oscars in March. In what year was his first feature film, “Hard Eight”, released?", a:"1996", n:1996},
+  {q:"Sarah Mullally was installed as Archbishop of Canterbury in March. Counting her, how many Archbishops of Canterbury have there been?", a:"106", n:106}
+ ]},
+ {name:"April: Real or invented?", type:"choice", blurb:"April starts with April Fools' Day. Did this really happen in April, or did the quizmaster make it up? One point each.", qs:[
+  {q:"A runner finished the London Marathon in under two hours.", opts:["Real","Invented"], ok:"A", a:"Real. Sabastian Sawe ran 1:59:30."},
+  {q:"The Boat Race was abandoned after both crews sank.", opts:["Real","Invented"], ok:"B", a:"Invented. Cambridge won the men's race and Oxford the women's."},
+  {q:"It became illegal to keep a monkey as a pet in England.", opts:["Real","Invented"], ok:"A", a:"Real. The ban on keeping primates as pets began on 6 April."},
+  {q:"The Royal Mint released a 50p shaped like a hot cross bun.", opts:["Real","Invented"], ok:"B", a:"Invented."},
+  {q:"A penguin escaped from Edinburgh Zoo and was found riding a tram.", opts:["Real","Invented"], ok:"B", a:"Invented."},
+  {q:"The Grand National was won by a horse that had already won it two years earlier.", opts:["Real","Invented"], ok:"A", a:"Real. I Am Maximus won in 2024 and again in 2026."}
+ ]},
+ {name:"May: Hive mind", type:"hive", blurb:"There are no right answers. Write what you think everyone else will write: you score a point for every other team that matches you, up to 3.", qs:[
+  {q:"Eurovision was in May. Name a country that has won Eurovision.", groups:[["Sweden"],["Ireland"],["United Kingdom","uk","britain","england"],["Ukraine"],["Switzerland"],["Austria"],["Bulgaria"],["Israel"],["Italy"],["Netherlands","holland"],["France"],["Germany"],["Norway"],["Denmark"],["Finland"],["Portugal"],["Spain"],["Luxembourg"],["Greece"],["Turkey"],["Russia"],["Estonia"],["Latvia"],["Serbia"],["Azerbaijan"],["Belgium"],["Monaco"]]},
+  {q:"David Attenborough turned 100 in May. Name an animal you'd expect to see in one of his programmes.", groups:[["Penguin"],["Gorilla"],["Lion"],["Elephant"],["Whale"],["Polar bear","polar"],["Sloth"],["Bird of paradise","paradise"],["Tiger"],["Orangutan","orang"],["Snow leopard","leopard"],["Shark"],["Turtle"],["Meerkat"],["Chimpanzee","chimp"],["Dolphin"],["Monkey"],["Iguana"],["Frog"],["Wildebeest"],["Cheetah"],["Bear"]]},
+  {q:"The UK had its hottest May day on record. Name something people do the moment the sun comes out.", groups:[["Have a barbecue","barbecue","bbq","barbeque"],["Go to the pub","pub","beer garden","pint","beer"],["Sunbathe","sunbath","tan"],["Wear shorts","shorts"],["Eat ice cream","ice cream","lolly"],["Go to the beach","beach","seaside"],["Complain","moan"],["Paddling pool","paddling","pool"],["Go to the park","park","picnic"],["Put on suncream","suncream","sun cream","sunscreen","lotion"],["Take a top off","topless","top off","shirt off"],["Sunglasses"],["Hang the washing out","washing"],["Mow the lawn","mow","lawn","garden"]]},
+  {q:"Arsenal won the Premier League in May. Name a Premier League club.", groups:[["Arsenal"],["Manchester City","man city","city"],["Manchester United","man utd","man united","united"],["Liverpool"],["Chelsea"],["Tottenham","spurs"],["Aston Villa","villa"],["Newcastle"],["Everton"],["West Ham"],["Crystal Palace","palace"],["Brighton"],["Fulham"],["Brentford"],["Bournemouth"],["Nottingham Forest","forest"],["Wolves","wolverhampton"],["Leeds"],["Sunderland"],["Burnley"]]},
+  {q:"The FA Cup final was in May. Name something you'd find at a football ground.", groups:[["A pie","pie"],["A scarf","scarf"],["Turnstiles","turnstile"],["Goals","goal","net"],["A programme","programme","program"],["Floodlights","floodlight","lights"],["Corner flags","corner flag","flag"],["The referee","ref"],["The pitch","pitch","grass"],["Fans","fan","supporter","crowd"],["A ball","ball"],["Seats","seat","stand"],["A pint","pint","beer","bar"],["A mascot","mascot"],["The dugout","dugout","bench"],["Players","player"]]},
+  {q:"May has two bank holidays. Name something that always happens on a bank holiday.", groups:[["It rains","rain","weather"],["Traffic jams","traffic","jam","queue","motorway"],["DIY","diy","decorat","b q","b and q"],["A barbecue","barbecue","bbq","barbeque"],["A lie-in","lie in","sleep"],["A trip to the garden centre","garden centre","garden center"],["Going to the pub","pub","drink","beer"],["Shops shut early","shop","closed"],["A trip to the seaside","seaside","beach"],["Gardening","garden","mow"],["Nothing","relax"],["Family visits","family"]]}
+ ]},
+ {name:"June: Sketch it", type:"sketch", blurb:"Every team draws a secret prompt from the summer on their phone. Then each drawing goes up on the big screen and one other team has to guess it. Get it right and the artists and the guessers both score 3.", qs:[]},
+ {name:"July: The rarer the better", type:"rare", blurb:"Every question has lots of right answers. Give one. If no other team gave it you get 3 points, if one other team did you get 2, and otherwise 1. Wrong answers get nothing.", qs:[
+  {q:"The World Cup ended in July. Name a team that reached the quarter-finals.", a:"Spain, Argentina, England, France, Norway, Belgium, Morocco or Switzerland",
+   valid:[["Spain"],["Argentina"],["England"],["France"],["Norway"],["Belgium"],["Morocco"],["Switzerland","swiss"]]},
+  {q:"Glasgow hosted the Commonwealth Games with just ten sports. Name one.", a:"Athletics, swimming, artistic gymnastics, track cycling, netball, weightlifting, boxing, judo, bowls or 3x3 basketball",
+   valid:[["Athletics","running","track and field"],["Swimming","swim"],["Gymnastics","gymnast"],["Track cycling","cycling","velodrome"],["Netball"],["Weightlifting","weight lifting","powerlifting"],["Boxing"],["Judo"],["Bowls","lawn bowls"],["3x3 basketball","basketball","3x3"]]},
+  {q:"Name one of this year's four Wimbledon singles finalists.", a:"Jannik Sinner, Alexander Zverev, Linda Nosková or Karolína Muchová",
+   valid:[["Jannik Sinner","sinner"],["Alexander Zverev","zverev"],["Linda Nosková","noskova"],["Karolína Muchová","muchova"]]},
+  {q:"The Bayeux Tapestry arrived at the British Museum in July. Name someone or something shown on it.", a:"Harold, William, Edward the Confessor, Bishop Odo, Halley's Comet, horses, ships, arrows, the Battle of Hastings and more. The host has the final say.",
+   valid:[["King Harold","harold"],["William the Conqueror","william","conqueror"],["Edward the Confessor","edward","confessor"],["Bishop Odo","odo"],["Halley's Comet","comet","halley"],["Horses","horse"],["Ships","ship","boat"],["An arrow in the eye","arrow","eye"],["The Battle of Hastings","hastings","battle"],["Soldiers and knights","soldier","knight","norman","saxon","archer"],["Westminster Abbey","westminster","abbey"],["Mont-Saint-Michel","mont saint michel","mont st michel"],["A feast","feast","banquet"],["Swords and shields","sword","shield"]]},
+  {q:"Josh Kerr broke the mile world record in July. Name a British man who has held it.", a:"Sydney Wooderson, Roger Bannister, Derek Ibbotson, Sebastian Coe, Steve Ovett, Steve Cram or Josh Kerr",
+   valid:[["Sydney Wooderson","wooderson"],["Roger Bannister","bannister"],["Derek Ibbotson","ibbotson"],["Sebastian Coe","coe"],["Steve Ovett","ovett"],["Steve Cram","cram"],["Josh Kerr","kerr"]]},
+  {q:"Name a nation that finished in the top six of the Commonwealth Games medal table.", a:"Australia, England, Canada, India, Scotland or New Zealand",
+   valid:[["Australia"],["England"],["Canada"],["India"],["Scotland"],["New Zealand","nz"]]}
+ ]},
+ {name:"August: Scrambled", type:"text", blurb:"Unscramble the letters to find something from August's news. One point each.", qs:[
+  {q:"On 12 August the Moon covered over 95% of the Sun in Cornwall: SCIEPLE", a:"Eclipse", ok:["eclipse"]},
+  {q:"Kew Gardens reached 38.1°C in the middle of one: AAHETWVE", a:"Heatwave", ok:["heatwave","heat wave"]},
+  {q:"Finnie, the Commonwealth Games mascot with a traffic cone for a horn, is one: RNOCNIU", a:"Unicorn", ok:["unicorn"]},
+  {q:"NASA launched a new one, named after Nancy Grace Roman: OTESELPEC", a:"Telescope", ok:["telescope"]},
+  {q:"Where that 38.1°C was recorded: SEKDNGW AER", a:"Kew Gardens", ok:["kew gardens","kew garden"]},
+  {q:"Plug-in versions of these became legal to buy and use at home: LLSESR AOANP", a:"Solar panels", ok:["solar panels","solar panel"]}
+ ]},
+ {name:"September: Put them in order", type:"order", blurb:"Tap the four items in the right order. 2 points for a perfect order, 1 point if at least two are in the right place.", qs:[
+  {q:"Sienna Spiro reached number one in September. Put these 2026 number ones in the order they first got there.", items:["Olivia Rodrigo: Drop Dead","Raye: Where Is My Husband!","Sienna Spiro: Great Expectation","Harry Styles: Aperture"], order:[1,3,0,2], a:"Raye (January), Harry Styles (February), Olivia Rodrigo (April), Sienna Spiro (September)"},
+  {q:"Put these in the order they happened this year.", items:["The Grand National","The Commonwealth Games closing ceremony","The Super Bowl","The World Cup final"], order:[2,0,3,1], a:"Super Bowl (8 February), Grand National (11 April), World Cup final (19 July), Commonwealth Games close (2 August)"},
+  {q:"Prince George started at Eton in September. Put these royals in order of age, oldest first.", items:["King Charles","Prince George","Prince Harry","Prince William"], order:[0,3,2,1], a:"King Charles (1948), Prince William (1982), Prince Harry (1984), Prince George (2013)"},
+  {q:"The Booker Prize shortlist came out in September. Put these past winners in order, earliest first.", items:["Life of Pi","Wolf Hall","Midnight's Children","The Remains of the Day"], order:[2,3,0,1], a:"Midnight's Children (1981), The Remains of the Day (1989), Life of Pi (2002), Wolf Hall (2009)"},
+  {q:"Put these moments of 2026 in the order they happened.", items:["Grand Theft Auto VI is released","Artemis II launches","The total solar eclipse","The Eurovision final"], order:[1,3,2,0], a:"Artemis II (1 April), Eurovision (16 May), the eclipse (12 August), Grand Theft Auto VI (19 November)"},
+  {q:"Put these 2026 films in order of how much they took at the box office worldwide, biggest first.", items:["Project Hail Mary","The Super Mario Galaxy Movie","Michael","Spider-Man: Brand New Day"], order:[3,1,2,0], a:"Spider-Man: Brand New Day, The Super Mario Galaxy Movie, Michael, Project Hail Mary"}
+ ]},
+ {name:"October: Plots told badly", type:"text", blurb:"Name the 2026 film from an accurate but unhelpful summary. One point each.", qs:[
+  {q:"A man takes ten years to get home from work, and his wife's house guests refuse to leave.", a:"The Odyssey", ok:["odyssey"]},
+  {q:"A science teacher wakes up alone a very long way from home, and makes friends with a rock to fix the Sun.", a:"Project Hail Mary", ok:["project hail mary","hail mary"]},
+  {q:"A terrifying boss discovers that her old assistant now controls the money she needs.", a:"The Devil Wears Prada 2", ok:["devil wears prada","prada"]},
+  {q:"A group of old friends feel threatened when a child is given a tablet.", a:"Toy Story 5", ok:["toy story"]},
+  {q:"The life story of a singer, with the lead role played by his own nephew.", a:"Michael", ok:["michael"]},
+  {q:"Two plumbers leave the planet.", a:"The Super Mario Galaxy Movie", ok:["mario"]}
+ ]},
+ {name:"November: Fill the gap", type:"text", blurb:"Each line is something that happened in November, with a word missing. One point each.", qs:[
+  {q:"At 20 years old, Kimi ______ became the youngest Formula 1 world champion in history.", a:"Antonelli", ok:["antonelli","antonnelli","antonneli","antoneli"]},
+  {q:"The Booker Prize went to M. John Harrison for “The End of ______”.", a:"Everything", ok:["everything"]},
+  {q:"Grand Theft Auto ______ was released, 13 years after the last one.", a:"VI (six)", ok:["vi","6","six"]},
+  {q:"Moyin won The Great British Bake Off, the first series judged by ______ Lawson.", a:"Nigella", ok:["nigella"]},
+  {q:"FIFA announced that the UK will host the 2035 Women's ______ ______.", a:"World Cup", ok:["world cup"]},
+  {q:"Voyager 1 became the first spacecraft to travel one light-______ from Earth.", a:"Day", ok:["day"]}
+ ]},
+ {name:"December: Stake your points", type:"stake", blurb:"The last round. You see the topic first and stake 1 to 5 of your points. Then the question: get it right and you win your stake, get it wrong and you lose it.", qs:[
+  {topic:"Reality TV", clue:"A king was crowned.", q:"Which former England captain was crowned King of the Jungle on I'm a Celebrity?", a:"Wayne Rooney", ok:["rooney"]},
+  {topic:"Strictly Come Dancing", clue:"The winner's day job.", q:"Strictly winner Tabby Stoecker won Olympic gold in February. In which sport?", a:"Skeleton", ok:["skeleton"]},
+  {topic:"Sports Personality of the Year", clue:"A striker.", q:"Who was named BBC Sports Personality of the Year, weeks after winning the Ballon d'Or?", a:"Harry Kane", ok:["kane"]},
+  {topic:"The year in space", clue:"Around the Moon.", q:"Three of the four Artemis II astronauts were American. Which country was the fourth from?", a:"Canada (Jeremy Hansen)", ok:["canada","canadian"]},
+  {topic:"The year in music", clue:"A very long stay at number one.", q:"Which duet by Sam Fender and Olivia Dean spent more weeks at number one than any other song this year?", a:"Rein Me In", ok:["rein me in","reign me in","rain me in"]},
+  {topic:"The year in football", clue:"The last question of 2026.", q:"Spain won the World Cup in July. Which country did they beat in the final?", a:"Argentina", ok:["argentina"]}
+ ]}
+];
+const SKETCH = [
+ {p:"The World Cup trophy", ok:["world cup","trophy"]}, {p:"A penalty shoot-out", ok:["penalt"]}, {p:"A heatwave", ok:["heatwave","heat wave"]},
+ {p:"Sunburn", ok:["sunburn","sun burn","burnt"]}, {p:"Wimbledon", ok:["wimbledon","tennis"]}, {p:"Strawberries and cream", ok:["strawberr"]},
+ {p:"A paddling pool", ok:["paddling","pool"]}, {p:"An ice cream van", ok:["ice cream"]}, {p:"A barbecue", ok:["barbecue","bbq","barbeque"]},
+ {p:"Stonehenge at the solstice", ok:["stonehenge","solstice"]}, {p:"A hosepipe ban", ok:["hosepipe","hose"]}, {p:"An electric fan", ok:["fan"]}
+];
+const LETTERS = ["A","B","C","D"], TIMES = [0,20,30,45,60], DRAW_SECS = 75, SKETCH_PTS = 3, JOKER_SECS = 25, BONUS_MS = 10000;
+const MASCOTS = ["🦊","🐧","🦉","🐙","🦄","🐝","🦖","🐸","🚀","🎸","🍕","🍩","⚽","🎲","🧠","🌵","🍀","🔥","🎩","👑","⭐","🌈","🍉","🎈"];
+// Joker cards. Cards with target:true need the team to choose another team; the rest take effect as soon as they are dealt.
+const CARDS = {
+ double:{e:"✖️", n:"Double up", d:"Your score in the next round is doubled."},
+ pick:{e:"🧤", n:"Pickpocket", d:"Steal 2 points from a team of your choice.", target:true},
+ robin:{e:"🏹", n:"Robin Hood", d:"2 points move from the team in first place to the team in last place."},
+ time:{e:"⏳", n:"Extra time", d:"You get 10 more seconds on every question in the next round."},
+ shield:{e:"🛡️", n:"Shield", d:"Blocks the next card played against you."},
+ gift:{e:"🎁", n:"Windfall", d:"2 points, no strings."},
+ plus1:{e:"💷", n:"Loose change", d:"1 free point."},
+ minus1:{e:"🔥", n:"Bad day", d:"You lose 1 point."},
+ swap:{e:"🔀", n:"Swap", d:"Swap your score from the round just played with another team's.", target:true},
+ skip:{e:"⏭️", n:"Skip", d:"Banked. Use it on any one later question to be marked right without answering."},
+ coal:{e:"🪨", n:"Dud", d:"Nothing. Better luck next time."},
+ coin:{e:"🪙", n:"Coin flip", d:"Heads you win 3 points, tails you lose 2. The coin is flipped on the big screen."},
+ give:{e:"🤝", n:"Good deed", d:"Give 2 points to another team of your choice. It costs you nothing. If you don't choose, a team is picked at random.", target:true, verb:"Give to "},
+ peek:{e:"👀", n:"Peek", d:"Secretly look at another team's card.", target:true, verb:"Peek at "},
+ trade:{e:"🎴", n:"Trade", d:"Take a card that is still in another team's hand, unseen. If theirs has already been played, you get nothing.", target:true, verb:"Trade with "},
+ hijack:{e:"🏴‍☠️", n:"Hijack", d:"Take over a card another team has already played. Good or bad, whatever it did now happens to you. If theirs is still in their hand, you get nothing.", target:true, verb:"Hijack "},
+ mirror:{e:"🪞", n:"Mirror", d:"The next card played against you bounces back onto the team that played it."},
+ flip:{e:"🙃", n:"Topsy-turvy", d:"Your phone screen is upside down for the whole of the next round."},
+ glass:{e:"↔️", n:"Looking glass", d:"Your phone screen is mirrored, left to right, for the whole of the next round."},
+ golden:{e:"🎫", n:"Golden ticket", d:"3 points, just like that."},
+ pudding:{e:"💥", n:"Disaster", d:"You lose 2 points."},
+ drinks:{e:"🥂", n:"Round of drinks", d:"Every team gets 1 point."},
+ scrooge:{e:"🎩", n:"Taxman", d:"Every other team loses 1 point."},
+ miracle:{e:"🌟", n:"Underdog", d:"The team in last place gets 2 points."},
+ roof:{e:"🏠", n:"Slippery roof", d:"The team in first place loses 2 points."},
+ box:{e:"📦", n:"Mystery box", d:"Sealed until the final scores. It might be worth 5 points, or it might cost you 3. Nobody knows which, not even you."}
+};
+// Colour and rarity of each card. Rarity decides how often a card is dealt: see RARITY below.
+const LOOK = {coin:["#d9a520","Common"], plus1:["#2fa39a","Common"], minus1:["#e07b2e","Common"], gift:["#e0a932","Common"], give:["#c8443c","Common"], coal:["#7d7d86","Common"], drinks:["#c9a227","Common"],
+  time:["#3f8fd0","Uncommon"], pick:["#8a55c9","Uncommon"], shield:["#6f8fae","Uncommon"], skip:["#5a63d6","Uncommon"], peek:["#2f8f7f","Uncommon"], flip:["#7a5cd6","Uncommon"], glass:["#3aa6b9","Uncommon"],
+  robin:["#3f9a5f","Uncommon"], miracle:["#d6a51f","Uncommon"], roof:["#b3564a","Uncommon"], scrooge:["#55556a","Uncommon"], swap:["#d24a9c","Uncommon"], trade:["#b3312b","Uncommon"], hijack:["#4a4a5c","Uncommon"], mirror:["#8fb8d8","Uncommon"],
+  golden:["#e2b93b","Rare"], box:["#a9773f","Uncommon"], double:["#d1453b","Rare"], pudding:["#9a5a34","Rare"]}; // rare = the biggest swings, good or bad
+const RARITY = {Common:3, Uncommon:2, Rare:1}; // a common card is three times as likely to be dealt as a rare one
+const cardEl = (card, cls) => h("div", {class:"jc " + (cls || ""), style:"--c:" + LOOK[card][0]}, h("div", {class:"pip"}, h("span", null, "Joker"), h("span", null, LOOK[card][1])), h("div", {class:"art"}, h("span", null, CARDS[card].e)), h("div", {class:"nm"}, CARDS[card].n));
+const cardBack = (cls, label, art) => h("div", {class:"jc back " + (cls || "")}, h("div", {class:"pip"}, h("span", null, "Joker"), h("span", null, "?")), h("div", {class:"art"}, h("span", null, art || "✨")), h("div", {class:"nm"}, label || "Secret"));
+const DEAL = {}; for (const c in CARDS) DEAL[c] = RARITY[LOOK[c][1]];
+const SECRET = {shield:1, skip:1, double:1, time:1, mirror:1, box:1}; // cards that are held, and only revealed when they do something
+const JOKER_EVERY = [[0,"No jokers"],[1,"After every round"],[2,"Every 2nd round"],[3,"Every 3rd round"]];
+
+/* ---------- State ---------- */
+// t = seconds per question (0 = no timer), end = when the current question closes, lk = closed by the host screen, off = rounds left out,
+// st = step inside a question (stake: 0 staking, 1 answering; sketch: 0 guessing, 1 revealed; clues: which clue is showing, 0 to 2), ord + seed = who draws what in the sketch round
+let S = {phase:"lobby", r:0, q:0, st:0, t:30, end:0, lk:false, off:{}, ord:[], seed:0, game:"", jk:1}; // jk = deal joker cards after every jk-th round (0 = never)
+let teams = {}, answers = {}, marks = {}, draws = {}, jokers = {};
+let gotState = false, online = false, fails = 0, cantSave = false;
+let view = "play", armed = false, roundsOpen = false;
+const $ = id => document.getElementById(id);
+const key = (t,r) => t + "_" + r;
+const ls = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
+const lsObj = k => { try{ return JSON.parse(ls.get(k) || "{}") || {} }catch(e){ return {} } };
+let myId = ls.get("y26-id"), myName = ls.get("y26-name"), myMascot = ls.get("y26-m") || "", myAns = lsObj("y26-ans"), myStk = lsObj("y26-stk"), myLock = lsObj("y26-c"), mySkip = lsObj("y26-k");
+
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})){ const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k.slice(0,2) === "on") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v); }
+  for (const c of kids.flat()){ if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+function drawing(strokes){
+  const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 1000 1000"); s.setAttribute("class", "draw"); s.setAttribute("role", "img"); s.setAttribute("aria-label", "A team's drawing");
+  (Array.isArray(strokes) ? strokes : []).forEach(st => { if (!Array.isArray(st)) return; const p = [];
+    for (let i = 0; i + 1 < st.length; i += 2) p.push((+st[i] || 0) + "," + (+st[i+1] || 0));
+    if (!p.length) return; if (p.length === 1) p.push(p[0]);
+    const l = document.createElementNS(NS, "polyline"); l.setAttribute("points", p.join(" ")); s.append(l); });
+  return s;
+}
+const type = r => ROUNDS[r].type;
+const phoneIds = () => Object.keys(teams).sort();
+const tname = id => { const t = teams[id]; return t ? (t.m ? t.m + " " : "") + (t.name || "Team") : "A team"; };
+const maxQ = r => type(r) === "sketch" ? S.ord.length : ROUNDS[r].qs.length - 1;
+const active = () => ROUNDS.map((_,i) => i).filter(i => !S.off[i]);
+const pos = r => { const p = active().indexOf(r); return p < 0 ? 0 : p; };
+const clockOn = () => S.phase === "joker" || (S.t > 0 && S.phase === "play" && !(type(S.r) === "stake" && S.st === 0) && !(type(S.r) === "sketch" && S.q >= 1 && S.st === 1));
+const timeUp = () => clockOn() && (S.lk || Date.now() >= S.end);
+const secsLeft = () => Math.max(0, Math.ceil((S.end - Date.now()) / 1000));
+const qSecs = r => type(r) === "clues" ? Math.max(10, Math.round(S.t / 2)) : S.t; // each clue gets half the usual time
+const held = (t, card, r) => Object.keys(jokers).some(k => { const j = jokers[k]; return j && j.team === t && j.card === card && j.for === r; });
+const doubled = (t,r) => held(t, "double", r), extraTime = (t,r) => held(t, "time", r);
+const screenMode = (t,r) => { const f = resolve().flips.find(f => f.team === t && f.r === r); return f ? f.kind : ""; }; // "flip", "glass" or ""
+const myBonus = () => S.phase === "play" && extraTime(myId, S.r) ? BONUS_MS : 0;
+const myTimeUp = () => { const b = myBonus(); return b ? clockOn() && Date.now() >= S.end + b : timeUp(); }; // the clock as this phone sees it
+const sk = { drawer:k => S.ord[k], guesser:k => S.ord[(k + 1) % S.ord.length], prompt:k => SKETCH[(S.seed + k) % SKETCH.length] };
+
+/* ---------- Saving: one write at a time per document, latest wins ---------- */
+const pending = {}, busy = {}, wrote = {};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function put(path, data){ pending[path] = data; if (!busy[path]) flush(path); }
+async function flush(path){
+  busy[path] = true;
+  while (path in pending){ const d = pending[path]; delete pending[path]; let ok = false;
+    for (let tries = 0; tries < 3 && !ok; tries++){
+      try {
+        const res = d === null
+          ? await fetch(API + "?path=eq." + encodeURIComponent(path), {method:"DELETE", headers:HDR})
+          : await fetch(API + "?on_conflict=path", {method:"POST", headers:Object.assign({Prefer:"resolution=merge-duplicates,return=minimal"}, HDR), body:JSON.stringify({path, data:d, updated_at:new Date().toISOString()})});
+        ok = res.ok; if (!ok && res.status < 500) break;
+      } catch(e){}
+      if (!ok) await sleep(700);
+    }
+    wrote[path] = Date.now();
+    if (cantSave !== !ok){ cantSave = !ok; render(); }
+  }
+  busy[path] = false;
+}
+
+/* ---------- Scoring ---------- */
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/^(the|a|an) /,"").replace(/\s+/g," ").trim();
+const num = v => { const x = parseFloat(String(v).replace(/[, ]/g,"")); return isNaN(x) ? null : x; };
+const ans = (t,r,i) => { const d = answers[key(t,r)]; const v = d && d.a ? d.a[i] : null; return v == null ? "" : String(v); };
+const hit = (n, o) => { o = norm(o); return n === o || (o.length >= 4 && n.includes(o)); };
+function canon(Q, v){ const n = norm(v); if (!n) return null; for (const e of Q.valid) if (e.some(o => hit(n, o))) return e[0]; return null; }
+function hiveKey(Q, v){ const n = norm(v); if (!n) return null; for (const e of Q.groups) if (e.some(o => hit(n, o))) return e[0]; return n.replace(/s$/, ""); }
+function stakeOf(t,r,i){ const d = answers[key(t,r)], v = d && d.s ? +d.s[i] : 0; return v >= 1 && v <= 5 ? Math.round(v) : 1; }
+function auto(t,r,i){
+  const R = ROUNDS[r], Q = R.qs[i], v = ans(t,r,i);
+  if (R.type === "stake"){ const n = norm(v), right = n !== "" && (Q.all ? Q.all.every(o => n.includes(norm(o))) : Q.ok.some(o => hit(n, o))); return right ? stakeOf(t,r,i) : -stakeOf(t,r,i); }
+  if (v === "") return 0;
+  if (R.type === "clues"){ const d = answers[key(t,r)], c = d && d.c && d.c[i] != null ? Math.max(0, Math.min(2, +d.c[i] || 0)) : 2; return Q.ok.some(o => hit(norm(v), o)) ? 3 - c : 0; }
+  if (R.type === "choice") return v === Q.ok ? 1 : 0;
+  if (R.type === "order"){ const c = Q.order.join(""); let m = 0; for (let k = 0; k < c.length; k++) if (v[k] === c[k]) m++; return v === c ? 2 : m >= 2 ? 1 : 0; }
+  if (R.type === "closest"){ const x = num(v); if (x == null) return 0; let best = Infinity;
+    for (const id in teams){ const y = num(ans(id,r,i)); if (y != null) best = Math.min(best, Math.abs(y - Q.n)); }
+    const d = Math.abs(x - Q.n); return d === best ? (d === 0 ? 3 : 2) : 0; }
+  if (R.type === "rare"){ const c = canon(Q, v); if (!c) return 0; let n = 0;
+    for (const id in teams) if (canon(Q, ans(id,r,i)) === c) n++;
+    return n <= 1 ? 3 : n === 2 ? 2 : 1; }
+  if (R.type === "hive"){ const c = hiveKey(Q, v); if (!c) return 0; let n = 0;
+    for (const id in teams) if (hiveKey(Q, ans(id,r,i)) === c) n++;
+    return Math.min(3, n - 1); }
+  const n = norm(v); return Q.ok.some(o => hit(n, o)) ? 1 : 0;
+}
+const skipped = (t,r,i) => { const d = answers[key(t,r)]; return !!(d && d.k && d.k[i]); };
+const full = (t,r,i) => { const T = type(r); return T === "stake" ? stakeOf(t,r,i) : T === "text" || T === "choice" ? 1 : T === "order" ? 2 : 3; }; // what a skipped question is worth
+function pts(t,r,i){ const m = marks[key(t,r)]; if (m && m.o && m.o[i] != null) return +m.o[i] || 0; return skipped(t,r,i) ? full(t,r,i) : auto(t,r,i); }
+function skipsLeft(t){ let n = 0; for (const k in jokers){ const j = jokers[k]; if (j && j.team === t && j.card === "skip") n++; }
+  for (const k in answers){ const d = answers[k]; if (d && d.team === t && d.k) n -= Object.keys(d.k).length; } return n; }
+function sketchRight(r,k){
+  const m = marks[key(sk.drawer(k), r)]; if (m && m.o && m.o[0] != null) return !!(+m.o[0]);
+  const g = norm(ans(sk.guesser(k), r, 0)); return !!g && sk.prompt(k).ok.some(o => hit(g, o));
+}
+function roundTotal(t,r){
+  let s = 0;
+  if (type(r) === "sketch"){ S.ord.forEach((_,k) => { if (S.ord.length > 1 && sketchRight(r,k)){ if (sk.drawer(k) === t) s += SKETCH_PTS; if (sk.guesser(k) === t) s += SKETCH_PTS; } }); return s; }
+  ROUNDS[r].qs.forEach((_,i) => s += pts(t,r,i)); return s;
+}
+function answerText(r,i){
+  const R = ROUNDS[r], Q = R.qs[i]; if (R.type !== "hive") return Q.a;
+  const tally = {}; phoneIds().forEach(id => { const c = hiveKey(Q, ans(id,r,i)); if (c) tally[c] = (tally[c] || 0) + 1; });
+  const top = Object.keys(tally).sort((a,b) => tally[b] - tally[a])[0];
+  return top && tally[top] > 1 ? "Most popular in the room: " + top + " (" + tally[top] + " teams)" : "No two teams matched.";
+}
+const roundScore = (t,r) => roundTotal(t,r) * (doubled(t,r) ? 2 : 1);
+function resolve(){ // what every joker card has done so far, taken in the order the cards were played
+  const adj = {}, note = {}, shields = {}, mirrors = {}, flips = [], boxes = [], add = (t,n) => { adj[t] = (adj[t] || 0) + n; };
+  const docs = Object.keys(jokers).map(k => Object.assign({k}, jokers[k])).filter(j => CARDS[j.card] && teams[j.team]).sort((a,b) => (a.r - b.r) || ((+a.at || 0) - (+b.at || 0)));
+  const guard = (victim, k) => { // a mirror is used before a shield
+    if (mirrors[victim] > 0){ mirrors[victim]--; note[k] = "Bounced back by a mirror."; return "mirror"; }
+    if (shields[victim] > 0){ shields[victim]--; note[k] = "Blocked by a shield."; return "shield"; } return ""; };
+  for (const j of docs){
+    if (!j.played || j.void) continue;
+    if (j.card === "shield") shields[j.team] = (shields[j.team] || 0) + 1;
+    else if (j.card === "mirror") mirrors[j.team] = (mirrors[j.team] || 0) + 1;
+    else if (j.card === "gift") add(j.team, 2);
+    else if (j.card === "plus1") add(j.team, 1);
+    else if (j.card === "minus1") add(j.team, -1);
+    else if (j.card === "golden") add(j.team, 3);
+    else if (j.card === "pudding") add(j.team, -2);
+    else if (j.card === "drinks") Object.keys(teams).forEach(id => add(id, 1));
+    else if (j.card === "scrooge") Object.keys(teams).forEach(id => { if (id !== j.team) add(id, -1); });
+    else if (j.card === "miracle"){ if (teams[j.to]) add(j.to, 2); }
+    else if (j.card === "roof"){ if (teams[j.from]){ const g = j.from === j.team ? "" : guard(j.from, j.k); if (!g) add(j.from, -2); else if (g === "mirror") add(j.team, -2); } }
+    else if (j.card === "coin") add(j.team, j.flip === "heads" ? 3 : -2);
+    else if (j.card === "give" && teams[j.target]) add(j.target, 2);
+    else if (j.card === "box"){ if (S.phase === "done"){ add(j.team, +j.box || 0); boxes.push(j); } } // only opened at the very end
+    else if (j.card === "flip" || j.card === "glass") flips.push({team:j.team, r:j.for, kind:j.card}); // these land on the team that was dealt them
+    else if ((j.card === "pick" || j.card === "swap") && j.target === j.team){ /* hijacked a card that was aimed at you: it cancels out */ }
+    else if (j.card === "pick" && teams[j.target]){ const g = guard(j.target, j.k); if (!g){ add(j.team, 2); add(j.target, -2); } else if (g === "mirror"){ add(j.team, -2); add(j.target, 2); } }
+    else if (j.card === "robin" && teams[j.from] && teams[j.to] && j.from !== j.to){ const g = j.from === j.team ? "" : guard(j.from, j.k);
+      if (!g){ add(j.from, -2); add(j.to, 2); } else if (g === "mirror"){ add(j.team, -2); add(j.to, 2); } }
+    else if (j.card === "swap" && teams[j.target]){ if (!guard(j.target, j.k)){ const a = roundScore(j.team, j.r), b = roundScore(j.target, j.r); add(j.team, b - a); add(j.target, a - b); } }
+  }
+  return {adj, note, docs, shields, mirrors, flips, boxes};
+}
+function describe(j, res){
+  const C = CARDS[j.card], T = tname(j.target);
+  if (j.void) return (j.hijacked ? "Card hijacked by " : "Card traded away to ") + tname(j.by) + ".";
+  if (j.whiff && j.card === "hijack") return "Tried to hijack " + T + "'s card, but it hadn't been played yet.";
+  let text = j.card === "pick" ? "Steals 2 points from " + T + "." : j.card === "swap" ? "Swaps scores for the last round with " + T + "."
+    : j.card === "robin" ? (j.from === j.to ? "Nothing to move." : "2 points go from " + tname(j.from) + " to " + tname(j.to) + ".")
+    : j.card === "miracle" ? tname(j.to) + ", in last place, get 2 points."
+    : j.card === "roof" ? tname(j.from) + ", in first place, lose 2 points."
+    : j.card === "coin" ? (j.flip === "heads" ? "Heads! Wins 3 points." : "Tails. Loses 2 points.")
+    : j.card === "give" ? "Gives 2 points to " + T + (j.auto ? ", picked at random." : ".")
+    : j.card === "peek" ? "Peeked at " + T + "'s card."
+    : j.card === "flip" ? "Plays the next round with an upside-down screen."
+    : j.card === "glass" ? "Plays the next round with a mirrored screen."
+    : j.card === "trade" ? "Tried to trade with " + T + ", but that card had already been played." : C.d;
+  if ((j.card === "pick" || j.card === "swap") && j.target === j.team) text = "It was aimed at them, so it cancels out.";
+  if (j.hj) text = "Hijacked from " + tname(j.via) + ". " + text;
+  const n = res.note[key(j.team, j.r)]; return n ? text + " " + n : text;
+}
+const holding = (t, r) => { const j = jokers[key(t, r)]; return !j || j.void || !CARDS[j.card] ? "nothing, because their card was traded away" : CARDS[j.card].e + " " + CARDS[j.card].n + ". " + CARDS[j.card].d; };
+function autoGive(){ // a Season of giving card that wasn't played goes to a random team
+  for (const k in jokers){ const j = jokers[k]; if (!j || j.r !== S.r || j.card !== "give" || j.played) continue;
+    const others = phoneIds().filter(id => id !== j.team); if (!others.length) continue;
+    jokers[k] = Object.assign({}, j, {played:true, auto:true, target:others[Math.floor(Math.random() * others.length)], at:Date.now()}); put("jokers/" + k, jokers[k]); }
+}
+const doneRounds = () => active().filter(i => (i < S.r || (i === S.r && (S.phase === "scores" || S.phase === "joker" || S.phase === "done"))) && !(type(i) === "sketch" && S.ord.length < 2));
+function table(){
+  const done = doneRounds(), adj = resolve().adj;
+  return Object.keys(teams).map(id => { let tot = adj[id] || 0; const per = done.map(r => { const x = roundScore(id,r); tot += x; return x; }); return {id, name:tname(id), per, jk:adj[id] || 0, tot}; })
+    .sort((a,b) => b.tot - a.tot || a.name.localeCompare(b.name));
+}
+function boardEl(){
+  const rows = table(), done = doneRounds(), anyJ = Object.keys(jokers).length > 0;
+  if (!rows.length) return h("p", {class:"muted"}, "No teams yet.");
+  const t = h("table", null, h("tr", null, h("th", null, "#"), h("th", null, "Team"), done.map((_,k) => h("th", null, "R" + (k+1))), anyJ ? h("th", null, "Jokers") : null, h("th", null, "Total")));
+  rows.forEach((row,i) => t.append(h("tr", null, h("td", null, i+1), h("td", null, row.name + (row.id === myId && view === "play" ? " (you)" : "")),
+    row.per.map((x,k) => h("td", null, x + (doubled(row.id, done[k]) ? " ×2" : ""))), anyJ ? h("td", null, signed(row.jk)) : null, h("td", {class:"tot"}, row.tot))));
+  return t;
+}
+
+/* ---------- Host screen ---------- */
+function setState(p){
+  const was = {phase:S.phase, r:S.r, q:S.q, st:S.st};
+  Object.assign(S, p); put("game/state", JSON.parse(JSON.stringify(S))); render();
+  if (S.phase === "play" && (was.phase !== "play" || was.r !== S.r)) sfx.bells();
+  else if (S.phase === "mark" && (was.phase !== "mark" || was.q !== S.q)) sfx.chime();
+  else if (S.phase === "play" && type(S.r) === "sketch" && S.st === 1 && was.st === 0) sfx.chime();
+  else if (S.phase === "scores" && was.phase !== "scores") sfx.drum();
+  else if (S.phase === "done" && was.phase !== "done") sfx.fanfare();
+  else if (S.phase === "joker" && was.phase !== "joker") sfx.card();
+}
+const closeAt = secs => S.t ? Date.now() + secs * 1000 : 0;
+function newGame(){ // a fresh quiz: wipe the last one's answers, marks, drawings and cards; phones notice the new id and clear their own copies
+  ["answers","marks","draw","jokers"].forEach(c => fetch(API + "?path=like." + c + "/*", {method:"DELETE", headers:HDR}).catch(() => {}));
+  answers = {}; marks = {}; draws = {}; jokers = {}; S.game = Math.random().toString(36).slice(2,10); S.ord = []; S.seed = 0;
+}
+function startRound(r){
+  if (r == null) return setState({phase:"done"});
+  if (type(r) === "sketch"){ const ord = phoneIds();
+    if (ord.length < 2) return startRound(active().find(i => i > r)); // needs someone to guess
+    return setState({phase:"play", r, q:0, st:0, ord, seed:Math.floor(Math.random() * SKETCH.length), end:closeAt(Math.max(S.t, DRAW_SECS)), lk:false}); }
+  if (type(r) === "stake") return setState({phase:"play", r, q:0, st:0, end:0, lk:false});
+  setState({phase:"play", r, q:0, st:0, end:closeAt(qSecs(r)), lk:false});
+}
+const nextRound = () => active().find(i => i > S.r);
+const jokersDue = () => S.jk > 0 && nextRound() != null && phoneIds().length >= 2 && (pos(S.r) + 1) % S.jk === 0;
+function deal(){ // one random card per team; the team in last place never gets a dud
+  const ids = phoneIds(), rows = table(), nextR = nextRound(), first = rows[0].id, last = rows[rows.length - 1].id, now = Date.now();
+  if (ids.some(id => jokers[key(id, S.r)])) return; // already dealt for this round
+  ids.forEach((id, n) => {
+    const pool = [];
+    for (const c in DEAL){ if (c === "time" && (!S.t || type(nextR) === "stake")) continue; if (id === last && (c === "coal" || c === "minus1" || c === "pudding" || c === "flip" || c === "glass")) continue; for (let i = 0; i < DEAL[c]; i++) pool.push(c); }
+    const card = pool[Math.floor(Math.random() * pool.length)], doc = {team:id, r:S.r, card, played:!CARDS[card].target, at:(card === "shield" || card === "mirror" ? now - 1000 : now) + n, for:nextR}; // a shield or mirror is in place before the rest of its deal
+    if (card === "robin"){ doc.from = first; doc.to = last; }
+    if (card === "miracle") doc.to = last; if (card === "roof") doc.from = first;
+    if (card === "coin") doc.flip = Math.random() < .5 ? "heads" : "tails";
+    if (card === "box") doc.box = Math.random() < .5 ? 5 : -3;
+    jokers[key(id, S.r)] = doc; put("jokers/" + key(id, S.r), doc);
+  });
+}
+function next(){
+  const last = maxQ(S.r), T = type(S.r), act = active();
+  if (S.phase === "lobby"){ if (act.length){ newGame(); setState({phase:"intro", r:act[0], q:0, st:0, end:0, lk:false}); } }
+  else if (S.phase === "intro") startRound(act.length ? act[0] : null);
+  else if (S.phase === "play"){
+    if (T === "sketch"){
+      if (S.q >= 1 && S.st === 0) setState({st:1, lk:true});
+      else if (S.q < last) setState({q:S.q + 1, st:0, end:closeAt(S.t), lk:false});
+      else setState({phase:"scores"});
+    } else if (T === "stake" && S.st === 0) setState({st:1, end:closeAt(S.t), lk:false});
+    else if (T === "clues" && S.st < 2) setState({st:S.st + 1, end:closeAt(qSecs(S.r)), lk:false});
+    else if (S.q < last) setState({q:S.q + 1, st:0, end:T === "stake" ? 0 : closeAt(qSecs(S.r)), lk:false});
+    else setState({phase:"mark", q:0, lk:true});
+  }
+  else if (S.phase === "mark") S.q < last ? setState({q:S.q+1}) : setState({phase:"scores"});
+  else if (S.phase === "scores"){ if (jokersDue()){ deal(); setState({phase:"joker", end:Date.now() + JOKER_SECS * 1000, lk:false}); } else startRound(nextRound()); }
+  else if (S.phase === "joker"){ autoGive(); startRound(nextRound()); }
+}
+function back(){
+  const last = maxQ(S.r), T = type(S.r);
+  if (S.phase === "play" && S.q > 0) setState({q:S.q-1, st:T === "clues" ? 2 : T === "sketch" && S.q === 1 ? 0 : 1, end:0, lk:true});
+  else if (S.phase === "mark" && S.q > 0) setState({q:S.q-1});
+  else if (S.phase === "mark") setState({phase:"play", q:last, st:T === "clues" ? 2 : 1, end:0, lk:true});
+  else if (S.phase === "scores") T === "sketch" ? setState({phase:"play", q:last, st:1, end:0, lk:true}) : setState({phase:"mark", q:last});
+  else if (S.phase === "joker") setState({phase:"scores", end:0, lk:true});
+  else if (S.phase === "done") setState({phase:"scores"});
+}
+function setMark(t, i, v){ const k = key(t,S.r), m = marks[k] ? JSON.parse(JSON.stringify(marks[k])) : {team:t, r:S.r, o:{}}; m.o = m.o || {}; m.o[i] = v; marks[k] = m; put("marks/" + k, m); render(); }
+function cycle(t){
+  const T = type(S.r), cur = pts(t,S.r,S.q), st = stakeOf(t,S.r,S.q);
+  const steps = T === "closest" ? [0,2,3] : T === "rare" || T === "hive" || T === "clues" ? [0,1,2,3] : T === "stake" ? [st,-st,0] : T === "order" ? [0,1,2] : [0,1];
+  setMark(t, S.q, steps[(steps.indexOf(cur) + 1) % steps.length]);
+}
+function removeTeam(id){ delete teams[id]; put("teams/" + id, null); render(); }
+function qBlock(R, Q, reveal){
+  if (Q.clues) return [h("div", {class:"bigq"}, "What am I?"), h("ol", {class:"clues"}, Q.clues.slice(0, reveal ? 3 : S.st + 1).map((c,i) => h("li", null, h("b", null, (3 - i) + (i === 2 ? " point" : " points")), h("span", null, c))))];
+  if (Q.items) return [h("div", {class:"bigq small"}, Q.q), h("div", {class:"opts"}, reveal
+    ? Q.order.map((j,n) => h("div", {class:"opt hit"}, h("b", null, n + 1), h("span", null, Q.items[j])))
+    : Q.items.map((o,j) => h("div", {class:"opt"}, h("b", null, LETTERS[j]), h("span", null, o))))];
+  const out = [h("div", {class:"bigq" + (R.emoji ? " emoji" : "")}, Q.q)];
+  if (Q.opts) out.push(h("div", {class:"opts"}, Q.opts.map((o,i) => h("div", {class:"opt" + (reveal && LETTERS[i] === Q.ok ? " hit" : "")}, h("b", null, LETTERS[i]), h("span", null, o)))));
+  return out;
+}
+function clockText(el, bonus){
+  if (!el) return; const b = bonus || 0, up = b ? Date.now() >= S.end + b : timeUp(), s = Math.max(0, Math.ceil((S.end + b - Date.now()) / 1000));
+  el.textContent = up ? "Time's up" : s + "s"; el.classList.toggle("low", up || s <= 5);
+}
+const signed = p => (p > 0 ? "+" : "") + p;
+let stung = "";
+function renderHost(){
+  const box = $("host-main"), act = document.activeElement;
+  if (act && box.contains(act) && act.tagName === "INPUT" && act.type !== "checkbox" && act.value) return; // don't rebuild under a field being typed in
+  const kids = [], R = ROUNDS[S.r], T = R.type, Q = R.qs[S.q], ids = phoneIds(), on = active();
+  const label = "Round " + (pos(S.r) + 1) + " of " + on.length + " · " + R.name;
+  const clock = clockOn() ? h("div", {class:"clock", id:"clock"}) : null; clockText(clock);
+  const addTime = clockOn() ? h("button", {type:"button", onclick:() => setState({end:Math.max(Date.now(), S.lk ? 0 : S.end) + 15000, lk:false})}, "Add 15 seconds") : null;
+  const ctl = (nextLabel, canBack) => h("div", {class:"ctl"}, h("div", {class:"grp"}, h("button", {type:"button", onclick:back, disabled:!canBack}, "Back"), addTime), h("button", {class:"primary", type:"button", onclick:next}, nextLabel));
+  const perks = () => { const d = ids.filter(id => doubled(id, S.r)).map(tname), x = S.t ? ids.filter(id => extraTime(id, S.r)).map(tname) : [], bits = [];
+    const u = ids.filter(id => screenMode(id, S.r) === "flip").map(tname), m = ids.filter(id => screenMode(id, S.r) === "glass").map(tname);
+    if (u.length) bits.push("Playing upside down this round: " + u.join(", ") + "."); if (m.length) bits.push("Playing in mirror writing: " + m.join(", ") + ".");
+    if (d.length) bits.push("Double points this round: " + d.join(", ") + "."); if (x.length) bits.push("10 extra seconds: " + x.join(", ") + ". Give them a moment after the clock stops.");
+    return bits.length ? h("p", {class:"note perk"}, bits.join(" ")) : null; };
+  if (S.phase === "lobby"){
+    const left = h("div", null);
+    if (PAGE_URL){ const q = h("div", {id:"qr"}); try { const c = qrcode(0,"M"); c.addData(PAGE_URL + "#play"); c.make(); q.innerHTML = c.createSvgTag({cellSize:6, margin:2, scalable:true}); } catch(e){ q.textContent = ""; }
+      left.append(h("p", {class:"festive"}, "Scan to join"), q, h("p", {class:"note"}, "Point your phone camera at the code. No app or sign-in needed.")); }
+    const right = h("div", null,
+      h("p", {class:"eyebrow"}, ids.length + (ids.length === 1 ? " team" : " teams") + " in the room"),
+      h("div", {class:"chips"}, ids.map(id => h("div", {class:"chip in"}, h("span", {class:"n"}, tname(id), h("button", {class:"x", type:"button", "aria-label":"Remove " + teams[id].name, onclick:() => removeTeam(id)}, "×")), h("span", {class:"a"}, "ready")))),
+      h("p", {class:"eyebrow sub"}, "Time per question"),
+      h("div", {class:"seg"}, TIMES.map(t => h("button", {type:"button", "aria-pressed":String(S.t === t), onclick:() => setState({t})}, t ? t + " seconds" : "No timer"))),
+      h("p", {class:"note"}, S.t ? "Each question locks on the phones when its time runs out." : "Answers stay open until you lock the round."),
+      h("p", {class:"eyebrow sub"}, "Joker cards"),
+      h("div", {class:"seg"}, JOKER_EVERY.map(([n, text]) => h("button", {type:"button", "aria-pressed":String(S.jk === n), onclick:() => setState({jk:n})}, text))),
+      h("p", {class:"note"}, S.jk ? "Each team is dealt a secret card on their phone." : "No cards will be dealt."),
+      h("details", {class:"pickr", open:roundsOpen, ontoggle:e => { roundsOpen = e.target.open; }},
+        h("summary", null, on.length + " rounds · about " + Math.round((on.length * 6 * ((S.t || 40) + 35) + (S.jk ? Math.floor(on.length / S.jk) * 45 : 0)) / 60 / 5) * 5 + " minutes · choose rounds"),
+        h("ul", {class:"rounds"}, ROUNDS.map((r,i) => h("li", null, h("label", null,
+          h("input", {type:"checkbox", id:"on-" + i, checked:!S.off[i], onchange:e => { const off = Object.assign({}, S.off); if (e.target.checked) delete off[i]; else off[i] = true; setState({off}); }}),
+          h("span", null, h("b", null, r.name), " ", h("span", {class:"muted"}, r.blurb))))))));
+    kids.push(h("div", {class:"stage"}, h("div", {class:"lobby"}, left, right)),
+      h("div", {class:"ctl"}, h("p", {class:"note", style:"margin:0"}, "Starting clears the answers and scores from the last quiz. Teams stay."), h("button", {class:"primary", type:"button", onclick:next, disabled:!on.length}, "Start the quiz")));
+  } else if (S.phase === "intro"){
+    const how = [["📱", "Answer on your phone", "One phone per team. Each question appears on it when it comes up on the big screen."],
+      S.t ? ["⏱️", "Beat the clock", "You get " + S.t + " seconds a question. When the time runs out, your answer locks."] : ["✍️", "Take your time", "Answers lock when the host closes the round."],
+      ["🎯", on.length + " rounds, all different", "Some want the right answer, some the rarest, some just the same answer as everyone else. Each round explains itself first."],
+      ["✅", "Marked for you", "Answers are marked automatically, and the host has the final say."]];
+    kids.push(h("div", {class:"stage"}, h("p", {class:"festive"}, "How it works"),
+      h("div", {class:"how"}, how.map(x => h("div", {class:"howc"}, h("div", {class:"hi"}, x[0]), h("div", null, h("b", null, x[1]), h("p", null, x[2]))))),
+      S.jk ? h("div", {class:"split", style:"margin-top:28px;align-items:center"}, h("div", {style:"display:flex;gap:14px"}, cardBack("", "Secret"), cardBack("", "Secret", "🎆"), cardBack("", "Secret", "⭐")),
+        h("div", null, h("div", {class:"bigq", style:"margin:0 0 .2em"}, "And then there are the jokers"),
+          h("p", {class:"note"}, (S.jk === 1 ? "After every round" : S.jk === 2 ? "After every second round" : "After every third round") + ", each team is dealt a secret card on their phone. Some help you. Some are aimed at somebody else. Some do things nobody will see coming. Keep yours to yourself."))) : null));
+    kids.push(ctl("Start round 1: " + R.name, false));
+  } else if (S.phase === "joker"){
+    // Nothing is shown until every card has been played or the time is up, so nobody knows who is holding a steal.
+    // Cards kept for later (shield, skip, double, extra time) stay secret even then, and show themselves when they are used.
+    const res = resolve(), cards = res.docs.filter(j => j.r === S.r), up = timeUp(), shown = up || cards.every(j => j.played), sig = S.game + ":" + S.r + ":" + shown;
+    if (sig !== stung){ if (shown && stung === S.game + ":" + S.r + ":false") sfx.card(); stung = sig; }
+    kids.push(h("div", {class:"stage"}, h("div", {class:"head"}, h("p", {class:"eyebrow"}, "Joker cards · after round " + (pos(S.r) + 1)), shown ? null : clock),
+      h("div", {class:"bigq"}, shown ? "The cards are played" : "Check your phones"),
+      h("p", {class:"note"}, shown ? "Some teams are keeping a card up their sleeve. You'll find out what it is when they use it." : "Every team has been dealt a secret card. If yours needs a target, pick a team before the clock runs out. All is revealed when the time is up."),
+      h("div", {class:"hand"}, cards.map((j,n) => { const note = res.note[j.k], secret = SECRET[j.card], delay = "animation-delay:" + (n * .12).toFixed(2) + "s";
+        const slot = (card, text, bad) => h("div", {class:"slot", style:delay}, h("div", {class:"who"}, tname(j.team)), card, h("div", {class:"jdesc" + (bad ? " bad" : "")}, text));
+        if (!shown) return slot(cardBack("", "Secret"), "Holding a card.");
+        if (j.void) return slot(cardBack("", "Gone", "💨"), describe(j, res), true);
+        if (secret) return slot(cardBack("", "Secret", "🤫"), "Kept for later.");
+        if (!j.played) return slot(cardEl(j.card), "Ran out of time. The card is lost.", true);
+        return slot(cardEl(j.card, j.card === "coin" ? "spin" : ""), describe(j, res), !!note || j.whiff || (j.card === "coin" && j.flip !== "heads")); }))));
+    kids.push(ctl(nextRound() != null ? "Next round: " + ROUNDS[nextRound()].name : "Final result", true));
+  } else if (S.phase === "play" && T === "sketch"){
+    const n = S.ord.length;
+    if (S.q === 0){
+      kids.push(h("div", {class:"stage"}, h("div", {class:"head"}, h("p", {class:"eyebrow"}, label), clock), h("div", {class:"bigq"}, "Everybody draw"), h("p", {class:"note"}, R.blurb + " Your secret prompt is on your phone. No letters or numbers."), perks(),
+        h("div", {class:"chips"}, S.ord.map(id => { const d = draws[key(id,S.r)], has = d && Array.isArray(d.s) && d.s.length; return h("div", {class:"chip" + (has ? " in" : "")}, h("span", {class:"n"}, tname(id)), h("span", {class:"a"}, has ? "drawing…" : "thinking…")); }))));
+      kids.push(ctl("Pens down: start guessing", false));
+    } else {
+      const k = S.q - 1, d = sk.drawer(k), g = sk.guesser(k), dr = draws[key(d,S.r)], shown = S.st === 1, right = shown && sketchRight(S.r,k), guess = ans(g,S.r,0);
+      kids.push(h("div", {class:"stage"}, h("div", {class:"head"}, h("p", {class:"eyebrow"}, label + " · Drawing " + (k+1) + " of " + n), clock),
+        h("div", {class:"split"}, drawing(dr && dr.s), h("div", null,
+          h("p", {class:"note"}, "Drawn by " + tname(d) + ". Everyone else, keep quiet."),
+          h("div", {class:"bigq"}, shown ? sk.prompt(k).p : tname(g) + ", what is it?"),
+          shown ? h("button", {class:"chip " + (right ? "win" : "lose"), type:"button", title:"Change this mark", onclick:() => setMark(d, 0, right ? 0 : 1)}, h("span", {class:"p"}, right ? "+" + SKETCH_PTS + " each" : "0"), h("span", {class:"n"}, tname(g) + " guessed"), h("span", {class:"a"}, guess || "nothing"))
+                : h("div", {class:"chip" + (guess ? " in" : "")}, h("span", {class:"n"}, tname(g)), h("span", {class:"a"}, guess ? "answered" : "thinking…")),
+          shown ? h("p", {class:"note", style:"margin-top:14px"}, "Tap the guess to overrule the mark.") : null))));
+      kids.push(ctl(!shown ? "Reveal" : S.q < n ? "Next drawing" : "Show scores", true));
+    }
+  } else if (S.phase === "play"){
+    const staking = T === "stake" && S.st === 0, lastQ = S.q >= R.qs.length - 1;
+    kids.push(h("div", {class:"stage"}, h("div", {class:"head"}, h("p", {class:"eyebrow"}, label + " · Question " + (S.q+1) + " of " + R.qs.length), clock),
+      S.q === 0 && S.st === 0 ? h("p", {class:"note"}, R.blurb) : null, S.q === 0 && S.st === 0 ? perks() : null,
+      staking ? [h("div", {class:"bigq"}, "Topic: " + Q.topic), h("p", {class:"note"}, Q.clue + " Stake 1 to 5 points on your phone now.")] : qBlock(R, Q, false),
+      h("div", {class:"chips"}, ids.map(id => { const d = answers[key(id,S.r)], staked = d && d.s && d.s[S.q] != null, locked = d && d.c && d.c[S.q] != null, skip = skipped(id,S.r,S.q);
+        const done = skip || (staking ? staked : T === "clues" ? locked : ans(id,S.r,S.q) !== "");
+        const text = skip ? "played a skip" : staking ? (staked ? "staked" : "deciding…") : T === "clues" ? (locked ? "locked in" : "thinking…") : (T === "stake" ? "staked " + stakeOf(id,S.r,S.q) + " · " : "") + (done ? "answered" : "thinking…");
+        return h("div", {class:"chip" + (done ? " in" : "")}, h("span", {class:"n"}, tname(id)), h("span", {class:"a"}, text)); }))));
+    kids.push(ctl(staking ? "Stakes in: show the question" : T === "clues" && S.st < 2 ? "Next clue" : !lastQ ? (T === "stake" ? "Next topic" : "Next question") : "Lock answers and mark", S.q > 0));
+  } else if (S.phase === "mark"){
+    kids.push(h("div", {class:"stage"}, h("p", {class:"eyebrow"}, label + " · Answer " + (S.q+1) + " of " + R.qs.length), qBlock(R, Q, true), h("div", {class:"answer"}, answerText(S.r,S.q)),
+      h("div", {class:"chips"}, ids.map(id => { const p = pts(id,S.r,S.q); return h("button", {class:"chip" + (p > 0 ? " win" : p < 0 ? " lose" : ""), type:"button", title:"Change this mark", onclick:() => cycle(id)}, h("span", {class:"p"}, T === "stake" ? signed(p) : p), h("span", {class:"n"}, tname(id)), h("span", {class:"a"}, skipped(id,S.r,S.q) ? "played a skip" : T === "order" ? ans(id,S.r,S.q).split("").map(j => LETTERS[j]).join(" ") || "no answer" : ans(id,S.r,S.q) || "no answer")); })),
+      ids.length ? h("p", {class:"note", style:"margin-top:14px"}, "Marked automatically. Tap a team to overrule.") : null));
+    kids.push(ctl(S.q < R.qs.length - 1 ? "Next answer" : "Show scores", true));
+  } else {
+    const done = S.phase === "done", top = table()[0], nxt = nextRound();
+    kids.push(h("div", {class:"stage"}, h("p", {class:"eyebrow"}, done ? "Final result" : "After round " + (pos(S.r)+1) + " of " + on.length),
+      done && top ? h("div", {class:"bigq", style:"font-family:var(--festive);color:var(--brass)"}, top.name + " win with " + top.tot + (top.tot === 1 ? " point" : " points")) : null, h("div", {class:"scroll"}, boardEl()),
+      done ? h("div", {class:"chips"}, resolve().boxes.map(j => h("div", {class:"chip " + (j.box > 0 ? "win" : "lose")}, h("span", {class:"p"}, signed(+j.box || 0)), h("span", {class:"n"}, tname(j.team)), h("span", {class:"a"}, "📦 Mystery box opened")))) : null));
+    kids.push(h("div", {class:"ctl"}, h("button", {type:"button", onclick:back}, "Back"), done ? h("button", {type:"button", onclick:() => setState({phase:"lobby", r:0, q:0, st:0, end:0, lk:false})}, "Back to the lobby") : h("button", {class:"primary", type:"button", onclick:next}, jokersDue() ? "Deal the joker cards" : nxt != null ? "Next round: " + ROUNDS[nxt].name : "Final result")));
+  }
+  box.replaceChildren(...kids);
+}
+addEventListener("keydown", e => { if (view !== "host" || /INPUT|BUTTON/.test(e.target.tagName)) return; if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") back(); });
+addEventListener("focusout", () => setTimeout(() => { if (view === "host") renderHost(); }, 0));
+
+/* ---------- Phone view: the answer sheet ---------- */
+let sheetR = -1, saveTimer = null, wasUp = false;
+const joined = () => !!(myId && (teams[myId] || myName));
+const keep = () => { ls.set("y26-ans", JSON.stringify(myAns)); ls.set("y26-stk", JSON.stringify(myStk)); ls.set("y26-c", JSON.stringify(myLock)); ls.set("y26-k", JSON.stringify(mySkip)); };
+function saveMine(r){ keep(); if (!myId) return;
+  const k = key(myId,r); answers[k] = {team:myId, r, a:Object.assign({}, myAns[r] || {}), s:Object.assign({}, myStk[r] || {}), c:Object.assign({}, myLock[r] || {}), k:Object.assign({}, mySkip[r] || {})}; put("answers/" + k, answers[k]); }
+function setAns(r,i,v){ (myAns[r] = myAns[r] || {})[i] = v; keep(); clearTimeout(saveTimer); saveTimer = setTimeout(() => saveMine(r), 400); }
+function buildSheet(r){
+  sheetR = r; const R = ROUNDS[r], saved = answers[key(myId,r)] || {};
+  const mine = myAns[r] = Object.assign({}, saved.a || {}, myAns[r] || {}), stk = myStk[r] = Object.assign({}, saved.s || {}, myStk[r] || {});
+  const lock = myLock[r] = Object.assign({}, saved.c || {}, myLock[r] || {}), skip = mySkip[r] = Object.assign({}, saved.k || {}, mySkip[r] || {});
+  $("items").replaceChildren(...R.qs.map((Q,i) => {
+    const it = h("div", {class:"item", id:"item-" + i});
+    if (R.type === "choice"){
+      it.append(h("div", {class:"ql"}, h("span", {class:"num"}, i+1), Q.q));
+      Q.opts.forEach((o,j) => it.append(h("button", {class:"pick", type:"button", id:"a-" + i + "-" + j, "aria-pressed": String(mine[i] === LETTERS[j]),
+        onclick:() => { setAns(r,i,LETTERS[j]); Q.opts.forEach((_,k) => $("a-" + i + "-" + k).setAttribute("aria-pressed", String(k === j))); }}, h("b", null, LETTERS[j] + "  "), o)));
+    } else if (R.type === "order"){
+      it.append(h("div", {class:"ql"}, h("span", {class:"num"}, i+1), Q.q));
+      Q.items.forEach((o,j) => it.append(h("button", {class:"pick", type:"button", id:"o-" + i + "-" + j, onclick:() => { const cur = String(myAns[r][i] || ""); if (cur.includes(String(j))) return; setAns(r, i, cur + j); paintOrder(r, i); }}, h("b", {id:"ok-" + i + "-" + j}), o)));
+      it.append(h("button", {class:"pick rst", type:"button", id:"or-" + i, onclick:() => { setAns(r, i, ""); paintOrder(r, i); }}, "Start again"));
+    } else {
+      if (R.type === "stake") it.append(h("div", {class:"ql"}, h("span", {class:"num"}, i+1), h("b", null, Q.topic + ". "), h("span", {class:"muted"}, Q.clue)),
+        h("div", {class:"stakes"}, h("span", {class:"muted"}, "Stake"), [1,2,3,4,5].map(n => h("button", {class:"stk", type:"button", id:"s-" + i + "-" + n, "aria-pressed":String(+stk[i] === n),
+          onclick:() => { stk[i] = n; saveMine(r); [1,2,3,4,5].forEach(m => $("s-" + i + "-" + m).setAttribute("aria-pressed", String(m === n))); }}, n))));
+      if (R.type === "clues") it.append(h("div", {class:"ql"}, h("span", {class:"num"}, i+1), "What am I?"), h("ol", {class:"clues", id:"cl-" + i}));
+      it.append(h("label", {for:"a-" + i, id:"qt-" + i, hidden:R.type === "clues"}, R.type === "stake" ? null : h("span", {class:"num"}, i+1), h("span", {class:R.emoji ? "big" : ""}, Q.q || "Your answer")),
+        h("input", {id:"a-" + i, class:"ansf", autocomplete:"off", autocapitalize:"off", inputmode:R.type === "closest" ? "decimal" : null, placeholder:R.type === "closest" ? "Your guess (a number)" : "Your answer", "aria-label":R.type === "clues" ? "Your answer" : null, value:mine[i] == null ? "" : String(mine[i]),
+          oninput:e => setAns(r,i,e.target.value), onblur:() => { clearTimeout(saveTimer); saveMine(r); }}));
+      if (R.type === "clues") it.append(h("button", {class:"primary lockb", type:"button", id:"l-" + i, onclick:() => { if (!String(myAns[r][i] || "").trim()){ $("a-" + i).focus(); return; }
+        lock[i] = S.st; clearTimeout(saveTimer); saveMine(r); renderPlay(); }}, "Lock in"));
+    }
+    it.append(h("button", {class:"skipb", type:"button", id:"k-" + i, hidden:true, onclick:() => { skip[i] = true; clearTimeout(saveTimer); saveMine(r); renderPlay(); }}, "⏭️ Use your skip on this question"));
+    it.append(h("div", {class:"res", id:"res-" + i, hidden:true}));
+    return it;
+  }));
+}
+function paintOrder(r, i){ // show 1, 2, 3, 4 on the items in the order they were tapped
+  const cur = String((myAns[r] || {})[i] || "");
+  ROUNDS[r].qs[i].items.forEach((_,j) => { const at = cur.indexOf(String(j)); $("ok-" + i + "-" + j).textContent = at < 0 ? "" : (at + 1) + ".  "; $("o-" + i + "-" + j).setAttribute("aria-pressed", String(at >= 0)); });
+}
+function renderSheet(){
+  const r = S.r, R = ROUNDS[r], T = R.type; if (sheetR !== r) buildSheet(r);
+  const open = S.phase === "play", upto = S.q, timed = open && clockOn(), up = timed && myTimeUp(), bonus = myBonus(), canSkip = open && skipsLeft(myId) > 0;
+  $("sheet-eyebrow").textContent = "Round " + (pos(r)+1) + " of " + active().length; $("sheet-h").textContent = R.name;
+  $("sheet-p").textContent = open ? R.blurb + (screenMode(myId, r) === "flip" ? " Your joker has turned your screen upside down for this round." : screenMode(myId, r) === "glass" ? " Your joker has mirrored your screen for this round." : "") + (doubled(myId, r) ? " Your score this round is doubled." : "") + (bonus && S.t ? " You have 10 extra seconds on each question." : "") : "Answers are locked. Marks appear as the host goes through them.";
+  $("pclock").hidden = !timed; if (timed) clockText($("pclock"), bonus);
+  R.qs.forEach((Q,i) => {
+    const it = $("item-" + i), staking = T === "stake" && open && i === upto && S.st === 0, skip = !!(mySkip[r] && mySkip[r][i]), locked = T === "clues" && myLock[r] && myLock[r][i] != null;
+    const timedOut = T === "clues" ? (i < upto || (S.t > 0 && up && S.st === 2)) : (S.t > 0 && (i < upto || up));
+    const shut = !open || staking || skip || locked || timedOut;
+    it.hidden = open && i > upto; it.classList.toggle("shut", shut && open && !staking);
+    it.querySelectorAll(".ansf,.pick").forEach(el => el.disabled = shut);
+    if (T === "stake"){ it.querySelectorAll(".stk").forEach(el => el.disabled = !staking); $("qt-" + i).hidden = staking; $("a-" + i).hidden = staking; }
+    if (T === "order") paintOrder(r, i);
+    if (T === "clues"){ $("cl-" + i).replaceChildren(...Q.clues.slice(0, !open || i < upto ? 3 : S.st + 1).map((c,n) => h("li", null, h("b", null, (3 - n) + (n === 2 ? " point" : " points")), h("span", null, c)))); $("l-" + i).hidden = shut; }
+    $("k-" + i).hidden = !(canSkip && i === upto && !shut);
+    const res = $("res-" + i), marked = !open && i <= upto, show = marked || (open && (skip || locked)); res.hidden = !show;
+    if (marked){ const p = pts(myId,r,i); res.className = "res" + (p > 0 ? "" : " no"); res.textContent = answerText(r,i) + " · " + (T === "stake" ? signed(p) : p) + (Math.abs(p) === 1 ? " point" : " points"); }
+    else if (show){ res.className = "res"; res.textContent = skip ? "Skip played. This one is marked right." : "Locked in after clue " + (+myLock[r][i] + 1) + "."; }
+  });
+  const left = open ? R.qs.length - 1 - upto : 0; $("more").textContent = left > 0 ? left + (left === 1 ? " more question" : " more questions") + " to come." : "";
+}
+
+/* ---------- Phone view: joker cards ---------- */
+function playJoker(target){
+  const k = key(myId, S.r), mine = jokers[k], now = Date.now(); if (!mine || mine.played) return;
+  if (mine.card !== "trade" && mine.card !== "hijack"){ jokers[k] = Object.assign({}, mine, {played:true, target, at:now}); put("jokers/" + k, jokers[k]); return renderPlay(); }
+  if (mine.card === "hijack"){ // Hijack: take over a card that has already done its job. Cards still in a hand can't be hijacked.
+    const hk = key(target, S.r), H = jokers[hk], ok = H && !H.void && CARDS[H.card] && H.played && !H.whiff && !SECRET[H.card] && H.card !== "trade" && H.card !== "hijack";
+    if (ok){
+      jokers[k] = Object.assign({}, H, {team:myId, via:target, hj:true}); put("jokers/" + k, jokers[k]); // keeps its place in the order of play
+      jokers[hk] = {team:target, r:S.r, card:H.card, played:true, void:true, hijacked:true, by:myId, at:now, for:H.for}; put("jokers/" + hk, jokers[hk]);
+    } else { jokers[k] = Object.assign({}, mine, {played:true, target, whiff:true, at:now}); put("jokers/" + k, jokers[k]); }
+    return renderPlay();
+  }
+  // Trade: take their card if it is still in their hand. A card that has already done its job stays where it is.
+  const tk = key(target, S.r), D = jokers[tk], g = resolve(); let take = false;
+  if (D && !D.void && CARDS[D.card]) take = CARDS[D.card].target ? !D.played : D.card === "shield" ? g.shields[target] > 0 : D.card === "mirror" ? g.mirrors[target] > 0 : D.card === "skip" ? skipsLeft(target) > 0 : D.card === "double" || D.card === "time" || D.card === "box";
+  if (take){
+    jokers[k] = {team:myId, r:S.r, card:D.card, played:!CARDS[D.card].target, at:now, for:D.for, via:target}; put("jokers/" + k, jokers[k]);
+    jokers[tk] = {team:target, r:S.r, card:"trade", played:true, void:true, by:myId, at:now, for:D.for}; put("jokers/" + tk, jokers[tk]);
+  } else { jokers[k] = Object.assign({}, mine, {played:true, target, whiff:true, at:now}); put("jokers/" + k, jokers[k]); }
+  renderPlay();
+}
+function renderJoker(){
+  const k = key(myId, S.r), j = jokers[k], C = j && CARDS[j.card], up = timeUp(), choosing = !!(C && C.target && !j.played && !up), slot = $("j-card"), which = !C ? "none" : j.void ? "void" : j.card;
+  if (slot.dataset.card !== which){ slot.dataset.card = which; slot.replaceChildren(which === "none" ? cardBack("big", "Wait", "🃏") : which === "void" ? cardBack("big", "Gone", "💨") : cardEl(j.card, "big")); } // only rebuilt when the card changes, so it keeps bobbing
+  const res = C ? resolve() : null, note = C && res.note[k], lost = C && C.target && !j.played && up && j.card !== "give";
+  const all = res ? res.docs.filter(d => d.r === S.r) : [], shown = up || all.every(d => d.played);
+  $("j-d").textContent = !C ? "The joker cards are being dealt. Watch the big screen."
+    : j.void ? (j.hijacked ? "Your card was hijacked by " + tname(j.by) + ". Whatever it did, it now does for them." : "Your card was traded away by " + tname(j.by) + ". You never found out what it was.")
+    : lost ? "Out of time. The card is lost."
+    : j.card === "coin" ? (shown ? describe(j, res) : (j.hj ? "Hijacked from " + tname(j.via) + ". " : "") + C.d)
+    : j.card === "peek" && j.played ? tname(j.target) + " is holding: " + holding(j.target, S.r)
+    : j.played && (C.target || note) ? describe(j, res)
+    : (j.via ? (j.hj ? "Hijacked from " : "Traded from ") + tname(j.via) + ". " : "") + C.d + (SECRET[j.card] ? " Nobody else can see it." : "");
+  $("j-d").classList.toggle("bad", !!(note || lost || j.void || j.whiff));
+  $("jclock").hidden = !choosing; if (choosing) clockText($("jclock"));
+  const others = choosing ? phoneIds().filter(id => id !== myId) : [], box = $("j-targets"), sig = which + ":" + others.join(",");
+  if (box.dataset.sig !== sig){ box.dataset.sig = sig; box.replaceChildren(...others.map(id => h("button", {type:"button", onclick:() => playJoker(id)}, (C.verb || (j.card === "swap" ? "Swap with " : "Steal from ")) + tname(id)))); }
+  $("j-res").hidden = true;
+}
+
+/* ---------- Phone view: the sketch round ---------- */
+let strokes = [], live = null, padKey = "", drawTimer = null;
+const pad = $("pad"), ctx = pad.getContext("2d");
+const canDraw = () => S.phase === "play" && type(S.r) === "sketch" && S.q === 0 && !myTimeUp() && S.ord.includes(myId);
+const nPoints = () => strokes.reduce((n,s) => n + s.length, 0) / 2;
+function paint(){
+  ctx.fillStyle = "#f3efe3"; ctx.fillRect(0,0,600,600); ctx.strokeStyle = "#0e231d"; ctx.lineWidth = 6; ctx.lineCap = ctx.lineJoin = "round";
+  strokes.forEach(s => { ctx.beginPath(); ctx.moveTo(s[0] * .6, s[1] * .6); for (let i = 2; i + 1 < s.length; i += 2) ctx.lineTo(s[i] * .6, s[i+1] * .6); if (s.length === 2) ctx.lineTo(s[0] * .6 + .1, s[1] * .6); ctx.stroke(); });
+}
+function saveDrawing(now){ clearTimeout(drawTimer); const send = () => put("draw/" + key(myId, S.r), {s:strokes}); if (now) send(); else drawTimer = setTimeout(send, 600); }
+function padXY(e){ const b = pad.getBoundingClientRect(), p = padRaw(e, b); const c = $("play").classList; return c.contains("topsy") ? [1000 - p[0], 1000 - p[1]] : c.contains("glass") ? [1000 - p[0], p[1]] : p; }
+function padRaw(e, b){ return [Math.max(0, Math.min(1000, Math.round((e.clientX - b.left) / b.width * 1000))), Math.max(0, Math.min(1000, Math.round((e.clientY - b.top) / b.height * 1000)))]; }
+pad.addEventListener("pointerdown", e => { if (!canDraw() || nPoints() > 2400) return; e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch(x){} live = padXY(e); strokes.push(live); paint(); });
+pad.addEventListener("pointermove", e => { if (!live) return; const p = padXY(e), n = live.length; if (Math.hypot(p[0] - live[n-2], p[1] - live[n-1]) < 7 || nPoints() > 2500) return; live.push(p[0], p[1]); paint(); });
+["pointerup","pointercancel"].forEach(ev => pad.addEventListener(ev, () => { if (!live) return; live = null; saveDrawing(false); }));
+$("sk-undo").addEventListener("click", () => { if (!canDraw()) return; strokes.pop(); paint(); saveDrawing(false); });
+$("sk-clear").addEventListener("click", () => { if (!canDraw()) return; strokes = []; paint(); saveDrawing(false); });
+$("a-guess").addEventListener("input", e => setAns(S.r, 0, e.target.value));
+$("a-guess").addEventListener("blur", () => { clearTimeout(saveTimer); saveMine(S.r); });
+async function loadMyDrawing(r){ // after a reload mid-round, pick the drawing back up
+  try { const res = await fetch(API + "?select=data&path=eq." + encodeURIComponent("draw/" + key(myId, r)), {headers:HDR}); const rows = await res.json();
+    if (!strokes.length && rows[0] && rows[0].data && Array.isArray(rows[0].data.s)){ strokes = rows[0].data.s.filter(Array.isArray); paint(); } } catch(e){}
+}
+function renderSketch(){
+  const r = S.r, n = S.ord.length, me = S.ord.indexOf(myId), pk = r + ":" + S.seed + ":" + S.ord.join(",");
+  if (padKey !== pk){ padKey = pk; strokes = []; live = null; paint(); $("a-guess").value = (myAns[r] && myAns[r][0]) || ""; if (me >= 0) loadMyDrawing(r); }
+  const timed = clockOn(), up = myTimeUp(); $("sclock").hidden = !timed; if (timed) clockText($("sclock"), myBonus());
+  $("sk-eyebrow").textContent = "Round " + (pos(r)+1) + " of " + active().length + " · " + ROUNDS[r].name;
+  let head = "", text = "", prompt = "", showPad = false, showGuess = false, res = "";
+  if (me < 0){ head = "Watch the big screen"; text = "This round started before you joined, so you sit this one out."; }
+  else if (S.q === 0){ head = up ? "Pens down" : "Draw this"; prompt = sk.prompt(me).p; showPad = true;
+    text = "Keep it secret. No letters or numbers. " + tname(sk.guesser(me)) + " will have to guess it, and you both score if they do."; }
+  else { const k = S.q - 1, d = sk.drawer(k), g = sk.guesser(k), shown = S.st === 1;
+    if (g === myId){ head = "Your turn to guess"; text = "Look at the big screen. It was drawn by " + tname(d) + "."; showGuess = true; }
+    else if (d === myId){ head = "That one is yours"; text = "Say nothing while " + tname(g) + " guess."; }
+    else { head = "Watch the big screen"; text = tname(g) + " are guessing a drawing by " + tname(d) + "."; }
+    if (shown) res = "It was: " + sk.prompt(k).p + ". " + (sketchRight(r,k) ? SKETCH_PTS + " points each for " + tname(d) + " and " + tname(g) + "." : "No points this time."); }
+  $("sk-h").textContent = head; $("sk-p").textContent = text; $("sk-prompt").hidden = !prompt; $("sk-prompt").textContent = prompt;
+  $("sk-draw").hidden = !showPad; pad.classList.toggle("shut", showPad && !canDraw()); $("sk-undo").disabled = $("sk-clear").disabled = !canDraw();
+  $("sk-guess").hidden = !showGuess; $("a-guess").disabled = !(showGuess && S.st === 0 && !(S.t > 0 && up));
+  $("sk-res").hidden = !res; $("sk-res").textContent = res;
+}
+
+function renderMascots(){
+  const box = $("mascots"), taken = {}; for (const id in teams) if (id !== myId && teams[id].m) taken[teams[id].m] = 1;
+  if (!box.children.length) box.replaceChildren(...MASCOTS.map(m => h("button", {type:"button", "aria-label":"Mascot " + m, onclick:() => { myMascot = m; renderMascots(); }}, m)));
+  if (taken[myMascot]) myMascot = "";
+  [...box.children].forEach((b,i) => { b.disabled = !!taken[MASCOTS[i]]; b.setAttribute("aria-pressed", String(MASCOTS[i] === myMascot)); });
+}
+function renderPlay(){
+  const noSave = cantSave || (!online && fails > 3);
+  $("cant").hidden = !noSave;
+  if (noSave) $("cant").textContent = "This phone can't reach the quiz right now. Check your wifi or signal. Your answers are kept on this phone and will send when it reconnects.";
+  const j = joined(), ready = j && gotState, phase = S.phase, T = type(S.r);
+  const showSketch = ready && phase === "play" && T === "sketch", showSheet = ready && !showSketch && (phase === "play" || phase === "mark"), showBoard = ready && (phase === "scores" || phase === "done"), showJoker = ready && phase === "joker";
+  const intro = phase === "intro";
+  const mode = ready && (phase === "play" || phase === "mark") ? screenMode(myId, S.r) : "";
+  $("play").classList.toggle("topsy", mode === "flip"); $("play").classList.toggle("glass", mode === "glass");
+  $("join").hidden = j; $("wait").hidden = !(j && (!gotState || phase === "lobby" || intro)); $("sheet").hidden = !showSheet; $("sketch").hidden = !showSketch; $("joker").hidden = !showJoker; $("board").hidden = !showBoard;
+  if (!j) renderMascots();
+  if (j && !gotState){ $("wait-h").textContent = "Connecting…"; $("wait-p").textContent = ""; }
+  else if (j && intro){ $("wait-h").textContent = "How it works"; $("wait-p").textContent = "Eyes on the big screen. Questions will appear here one at a time: type or tap your answer before the clock runs out." + (S.jk ? " Now and then you'll be dealt a secret joker card. Keep it to yourself." : ""); }
+  else if (j && phase === "lobby"){ $("wait-h").textContent = "You're in, " + tname(myId) + "."; $("wait-p").textContent = "Watch the big screen. The first round will appear here when the host starts."; }
+  wasUp = myTimeUp();
+  if (showSheet) renderSheet();
+  if (showSketch) renderSketch();
+  if (showJoker) renderJoker();
+  if (showBoard){ $("board-h").textContent = phase === "done" ? "Final result" : "Scores after round " + (pos(S.r)+1); $("board-t").replaceChildren(boardEl()); }
+}
+$("joinform").addEventListener("submit", e => {
+  e.preventDefault(); const name = $("teamname").value.trim(); if (!name) { $("teamname").focus(); return; }
+  if (!myId) myId = "t" + Math.random().toString(36).slice(2,12);
+  if (!myMascot){ const used = Object.keys(teams).map(id => teams[id].m), free = MASCOTS.filter(m => !used.includes(m)); myMascot = free.length ? free[Math.floor(Math.random() * free.length)] : MASCOTS[0]; }
+  myName = name; ls.set("y26-id", myId); ls.set("y26-name", name); ls.set("y26-m", myMascot); teams[myId] = {name, m:myMascot}; put("teams/" + myId, teams[myId]); render();
+});
+
+/* ---------- Sound: made by the page itself, on the host screen only ---------- */
+const sfx = (() => {
+  let ac = null, muted = ls.get("y26-mute") === "1";
+  function ctx2(){ if (muted || view !== "host") return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch(e){ return null; } }
+  function tone(f, at, dur, wave, vol){ const a = ctx2(); if (!a || !f) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + at;
+    o.type = wave; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05); }
+  const run = (notes, at, step, dur, wave, vol) => notes.forEach((f,i) => tone(f, at + i * step, dur, wave, vol));
+  return {
+    tick(){ tone(880, 0, .07, "square", .06); },
+    buzz(){ tone(150, 0, .55, "sawtooth", .16); tone(113, .04, .55, "sawtooth", .14); },
+    chime(){ run([1047,1319,1568], 0, .09, .5, "sine", .18); },
+    bells(){ run([1568,1568,1568,0,1568,1568,1568,0,1568,1976,1319,1480,1568], 0, .13, .2, "triangle", .12); },
+    card(){ run([784,988,1175,1568], 0, .07, .28, "square", .07); },
+    drum(){ for (let i = 0; i < 24; i++) tone(i % 2 ? 118 : 110, i * .055, .06, "triangle", .22); run([523,659,784,1047], 1.4, .11, .5, "triangle", .2); },
+    fanfare(){ for (let i = 0; i < 30; i++) tone(i % 2 ? 118 : 110, i * .055, .06, "triangle", .22); run([523,523,523,659,784,0,659,784,1047], 1.7, .16, .45, "square", .1); run([262,330,392,523], 3.2, 0, 1.6, "triangle", .14); },
+    get muted(){ return muted; }, toggle(){ muted = !muted; ls.set("y26-mute", muted ? "1" : "0"); if (!muted) this.chime(); }
+  };
+})();
+$("mute").addEventListener("click", () => { sfx.toggle(); render(); });
+
+/* ---------- The clock ---------- */
+let lastTick = -1;
+setInterval(() => {
+  if (S.phase !== "play" && S.phase !== "joker") return;
+  if (view === "host"){ if (!clockOn()) return; clockText($("clock"));
+    if (!S.lk && Date.now() >= S.end){ if (S.phase === "joker") autoGive(); setState({lk:true}); sfx.buzz(); }
+    else if (!S.lk){ const s = secsLeft(); if (s <= 5 && s !== lastTick){ lastTick = s; sfx.tick(); } } }
+  else if (gotState){ if (myTimeUp() !== wasUp){ if (wasUp === false && S.phase === "play" && type(S.r) === "sketch" && S.q === 0 && S.ord.includes(myId)){ live = null; saveDrawing(true); } renderPlay(); }
+    else if (clockOn()) clockText(S.phase === "joker" ? $("jclock") : type(S.r) === "sketch" ? $("sclock") : $("pclock"), myBonus()); }
+}, 250);
+
+/* ---------- Decorations: party lights, drifting gold sparks, and something different falling in each month ---------- */
+const FX = {"January: Three clues":["🔍"], "February: Spot the lie":["?","!"], "March: Closest wins":["🎯"], "April: Real or invented?":["🤥"], "May: Hive mind":["🐝"], "June: Sketch it":["✏️","☀️"],
+  "July: The rarer the better":["🏆","⚽"], "August: Scrambled":["🌞","A","Z"], "September: Put them in order":["🍂"], "October: Plots told badly":["🎬","🎃"], "November: Fill the gap":["🎆"], "December: Stake your points":["🪙","❄️"]};
+const fx = (() => {
+  const cv = $("fx"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const COLS = ["#e0564c","#e6b655","#7fd6a0","#6fb7ff","#f3efe3"], BIN = 8;
+  let W = 0, H = 0, flakes = [], bits = [], pile = [], themeKey = "", glyphs = [], confetti = 0;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const flake = any => ({x:Math.random() * W, y:any ? Math.random() * H : -5, r:1 + Math.random() * 2.4, vy:.5 + Math.random() * 1.1, ph:Math.random() * 6.3});
+  const bit = any => ({x:Math.random() * W, y:any ? Math.random() * H : -40, vy:.6 + Math.random() * 1.3, rot:Math.random() * 6.3, vr:(Math.random() - .5) * .05, s:22 + Math.random() * 16, ph:Math.random() * 6.3,
+    g:confetti && (!glyphs.length || Math.random() < .85) ? null : pick(glyphs), col:pick(COLS)});
+  function lights(){ $("lights").replaceChildren(...Array.from({length:Math.ceil(W / 44)}, (_,i) => h("i", {style:"--c:" + COLS[i % 4] + ";animation-delay:" + (i % 5 * .37).toFixed(2) + "s"}))); }
+  function size(){
+    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d,0,0,d,0,0);
+    pile = new Array(Math.ceil(W / BIN) + 2).fill(0); flakes = Array.from({length:Math.min(130, Math.round(W / 11))}, () => flake(true)); lights(); themeKey = ""; theme();
+  }
+  function theme(){ // called on every render: only does anything when the round or stage of the evening changes
+    const inRound = S.phase === "play" || S.phase === "mark", k = (inRound ? "r" + S.r : S.phase) + view;
+    if (k === themeKey) return; themeKey = k;
+    glyphs = inRound ? (FX[ROUNDS[S.r].name] || []) : S.phase === "joker" ? ["🃏"] : []; confetti = S.phase === "done" ? 90 : S.phase === "scores" ? 30 : 0;
+    const n = view === "host" ? (confetti || (glyphs.length ? Math.max(4, Math.round(W / 130)) : 0)) : (confetti ? 14 : glyphs.length ? 3 : 0);
+    bits = Array.from({length:n}, () => bit(true)); if (inRound) pile.fill(0); // fresh snow for each round
+  }
+  function frame(t){
+    requestAnimationFrame(frame); if (document.hidden) return;
+    const host = view === "host", cap = 0; // sparks, not snow: nothing settles
+    c.clearRect(0,0,W,H); c.fillStyle = "rgba(242,193,78,.8)";
+    for (const f of flakes){
+      f.y += f.vy; f.x += Math.sin(f.ph + t / 900) * .35;
+      const b = Math.max(0, Math.min(pile.length - 1, Math.round(f.x / BIN)));
+      if (f.y >= H - pile[b]){ if (pile[b] < cap){ pile[b] += f.r * .5; if (b > 0) pile[b-1] += f.r * .25; if (b < pile.length - 1) pile[b+1] += f.r * .25; } Object.assign(f, flake(false)); continue; }
+      c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.3); c.fill();
+    }
+    if (false){
+      for (let i = 0; i < pile.length - 1; i++){ const d = pile[i] - pile[i+1]; if (d > 1.5){ pile[i] -= .4; pile[i+1] += .4; } else if (d < -1.5){ pile[i] += .4; pile[i+1] -= .4; } }
+      c.fillStyle = "rgba(243,239,227,.95)"; c.beginPath(); c.moveTo(0, H); for (let i = 0; i < pile.length; i++) c.lineTo(i * BIN, H - pile[i]); c.lineTo(W, H); c.fill();
+    }
+    c.textAlign = "center"; c.textBaseline = "middle";
+    for (const p of bits){
+      p.y += p.vy; p.x += Math.sin(p.ph + t / 700) * .6; p.rot += p.vr; if (p.y > H + 40) Object.assign(p, bit(false));
+      c.save(); c.translate(p.x, p.y); c.rotate(p.g ? Math.sin(p.rot) * .4 : p.rot);
+      if (p.g){ c.globalAlpha = host ? .9 : .5; c.font = "800 " + p.s + "px 'Bricolage Grotesque',sans-serif"; c.fillStyle = "#e6b655"; c.fillText(p.g, 0, 0); }
+      else { c.fillStyle = p.col; c.fillRect(-6, -3, 12, 6); }
+      c.restore();
+    }
+  }
+  addEventListener("resize", size); size(); if (!still) requestAnimationFrame(frame);
+  return {theme};
+})();
+
+/* ---------- Shell ---------- */
+function render(){
+  $("host").hidden = view !== "host"; $("play").hidden = view !== "play";
+  $("switch").textContent = view === "host" ? "Phone view" : "Host screen";
+  $("switch").hidden = view === "play" && location.hash === "#play";
+  $("status").textContent = online ? (cantSave ? "Can't save: retrying" : "Live") : (fails > 3 ? "Not connected" : "Connecting…");
+  $("mute").hidden = view !== "host"; $("mute").textContent = sfx.muted ? "Sound off" : "Sound on";
+  $("endquiz").hidden = view !== "host" || S.phase === "lobby" || S.phase === "done";
+  $("gohome").hidden = view !== "host" || S.phase === "lobby";
+  if (view === "host") renderHost(); else renderPlay();
+  fx.theme();
+}
+function pickView(){ view = location.hash === "#host" ? "host" : location.hash === "#play" ? "play" : (innerWidth >= 760 ? "host" : "play"); }
+$("switch").addEventListener("click", () => { view = view === "host" ? "play" : "host"; sheetR = -1; render(); });
+function twoTap(id, label, fn){ // a second tap within three seconds confirms
+  const b = $(id); let t = null;
+  b.addEventListener("click", () => { if (t){ clearTimeout(t); t = null; b.textContent = label; fn(); return; } b.textContent = "Tap again to confirm"; t = setTimeout(() => { t = null; b.textContent = label; }, 3000); });
+}
+twoTap("endquiz", "End quiz", () => setState({phase:"done", lk:true}));
+twoTap("gohome", "Home screen", () => setState({phase:"lobby", r:0, q:0, st:0, end:0, lk:false}));
+addEventListener("hashchange", () => { pickView(); render(); });
+
+/* ---------- Keeping every screen in step: read the whole (small) table about once a second ---------- */
+let lastSig = "", drawSig = "";
+function apply(rows, started){
+  // A document this device is still writing, or wrote after this read began, keeps its local value.
+  const mine = p => busy[p] || (p in pending) || (wrote[p] || 0) >= started;
+  const fresh = {game:{}, teams:{}, answers:{}, marks:{}, jokers:{}};
+  rows.forEach(row => { const parts = String(row.path).split("/"); if (fresh[parts[0]] && row.data && typeof row.data === "object") fresh[parts[0]][parts[1]] = row.data; });
+  [["teams",teams],["answers",answers],["marks",marks],["jokers",jokers]].forEach(([name, store]) => {
+    const out = {};
+    for (const id in fresh[name]) if (!mine(name + "/" + id)) out[id] = fresh[name][id];
+    for (const id in store) if (mine(name + "/" + id)) out[id] = store[id];
+    for (const k in store) delete store[k]; Object.assign(store, out);
+  });
+  const d = fresh.game.state;
+  if (d && !mine("game/state")){ const r = Math.max(0, Math.min(+d.r || 0, ROUNDS.length - 1)), ord = Array.isArray(d.ord) ? d.ord.map(String) : [];
+    const top = ROUNDS[r].type === "sketch" ? ord.length : ROUNDS[r].qs.length - 1;
+    S = {phase:d.phase || "lobby", r, q:Math.max(0, Math.min(+d.q || 0, top)), st:Math.max(0, Math.min(2, Math.floor(+d.st || 0))), t:d.t == null ? 30 : +d.t || 0, end:+d.end || 0, lk:!!d.lk, off:Object.assign({}, d.off || {}), ord, seed:Math.abs(Math.floor(+d.seed || 0)), game:String(d.game || ""), jk:d.jk == null ? 1 : Math.max(0, Math.min(3, Math.floor(+d.jk || 0)))}; }
+  if (S.game && S.game !== ls.get("y26-game")){ ls.set("y26-game", S.game); myAns = {}; myStk = {}; myLock = {}; mySkip = {}; keep(); sheetR = -1; padKey = ""; }
+  const first = !gotState; gotState = true;
+  if (first && myId && myName && !teams[myId]){ teams[myId] = {name:myName, m:myMascot}; put("teams/" + myId, teams[myId]); } // rejoin after a reset
+  const sig = JSON.stringify([S, teams, answers, marks, jokers, online, cantSave]);
+  if (sig !== lastSig){ lastSig = sig; render(); }
+}
+async function poll(){
+  const started = Date.now();
+  try {
+    const res = await fetch(API + "?select=path,data&path=not.like.draw/*", {headers:HDR, cache:"no-store"});
+    if (!res.ok) throw new Error("read failed");
+    const rows = await res.json(); online = true; fails = 0; apply(rows, started);
+  } catch(e){ fails++; if (fails > 3) online = false; render(); }
+  setTimeout(poll, document.hidden ? 4000 : S.phase === "play" ? 1000 : 1500);
+}
+async function pollDrawings(){ // only the host screen shows drawings, and only during the sketch round
+  if (view === "host" && S.phase === "play" && type(S.r) === "sketch"){
+    try { const res = await fetch(API + "?select=path,data&path=like.draw/*", {headers:HDR, cache:"no-store"});
+      if (res.ok){ const rows = await res.json(), out = {}; rows.forEach(row => { out[String(row.path).split("/")[1]] = row.data; });
+        const sig = JSON.stringify(out); if (sig !== drawSig){ drawSig = sig; draws = out; renderHost(); } } } catch(e){}
+  }
+  setTimeout(pollDrawings, 1500);
+}
+paint(); pickView(); render(); poll(); pollDrawings();
+</script>
+</body>
+</html>
